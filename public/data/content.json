@@ -1,0 +1,311 @@
+{
+  "game": {
+    "title": "Order Expenditure",
+    "subtitle": "Infinity N5 core-rules play aid",
+    "source": "Infinity N5 core rulebook (update 5.3)"
+  },
+  "setup": {
+    "title": "Pre-Game Setup",
+    "intro": "Run this once before the first Round. Page references are to the N5 core rulebook.",
+    "steps": [
+      { "id": "lists", "title": "Army Lists & Combat Groups", "page": 13, "text": "Both players bring an army list. Each Trooper is assigned to a Combat Group (max 10 Troopers per group), and each Combat Group has its own Order Pool, Irregular Orders and Tactical Orders.", "tips": ["Decide together how many Combat Groups each list uses.", "Each Trooper's Order type (Regular / Irregular) and Combat Group are Open Information."] },
+      { "id": "initiative", "title": "Initiative Roll", "page": 15, "text": "Both players make a Face to Face Roll using their Lieutenant's WIP Attribute. The higher successful result wins. On a tie, or if both fail, repeat the roll.", "tips": ["The winner chooses either Initiative or Deployment; the loser gets the other option.", "Keeping Initiative: choose who takes the first Player Turn each Round (order is fixed for the whole game).", "Keeping Deployment: choose who deploys first and in which Deployment Zone."] },
+      { "id": "deployment", "title": "Deployment Phase", "page": 15, "text": "Following the order decided by the player who kept Deployment, players alternate placing Troopers. The first player places all but one of their Troopers, then the second player places all of theirs, then the first player places their last Trooper.", "tips": ["Each base must be totally inside your Deployment Zone.", "No contact with enemy/neutral Models, Markers, Tokens or mission objectives.", "You may deploy Troopers Prone.", "Forward Deployment, Infiltration, Hidden Deployment, Camouflage, Impersonation, Decoy: apply each skill's own deployment rules (p. 8–12).", "Troopers not yet deployed (e.g. Combat Jump) do not contribute Orders."] },
+      { "id": "start", "title": "Start the First Round", "page": 16, "text": "The player who kept Initiative decides who plays the first Player Turn. That player is the Active Player for Turn 1; the other is the Reactive Player. Then press Start Game in the tracker.", "tips": ["Turn order is fixed for every Round of the game.", "At the start of the Active Player's Turn, run the Tactical Phase."] }
+    ]
+  },
+  "turn": {
+    "title": "Player Turn",
+    "page": 16,
+    "intro": "Each Player Turn of the Active Player runs through these five steps in order. The Reactive Player only declares AROs during the Orders Phase.",
+    "steps": [
+      {
+        "id": "tactical",
+        "n": "1",
+        "title": "Tactical Phase",
+        "page": 16,
+        "summary": "Quick checks before activating any Trooper.",
+        "checks": [
+          { "id": "cmd", "text": "Executive Use of Command Tokens", "page": 16, "detail": "You may spend Command Tokens now (e.g. cancel a Possessed State, or other Executive Use options). Tactical use comes later, when spending Orders." },
+          { "id": "retreat", "text": "Retreat! Check", "page": 17, "detail": "Count your Victory Points. If you have 25% of the army list's points or less, your army enters the Retreat! situation (see Retreat! chart). Affected Troopers enter Retreat! State." },
+          { "id": "lieutenant", "text": "Loss of Lieutenant check", "page": 18, "detail": "If your Lieutenant is not on the table, or is in a Null State (Unconscious, Dead, Sepsitorized…) or Isolated, Loss of Lieutenant is automatically declared: every Trooper in your list counts as Irregular until you appoint a new Lieutenant at the end of this Turn." },
+          { "id": "orders", "text": "Order count", "page": 17, "detail": "For each Regular Trooper on the table that is not in a Null State, add 1 Regular Order to its Combat Group's Order Pool. Each Irregular Trooper gets its own Irregular Order Token. An active Lieutenant adds the Special Lieutenant Order. Each Trooper with Tactical Awareness adds a Tactical Order. Undeployed Troopers contribute nothing." }
+        ]
+      },
+      {
+        "id": "impetuous",
+        "n": "2",
+        "title": "Impetuous Phase",
+        "page": 17,
+        "summary": "Activate each Impetuous Trooper once, for free.",
+        "checks": [
+          { "id": "imp", "text": "Activate each Trooper with the Impetuous Special Skill once, without spending an Order", "page": 97, "detail": "A Trooper with the Impetuous Special Skill must be activated during the Impetuous Phase if able. Follow the Impetuous rules for movement and compulsory orders. It does not use the Order Pool." }
+        ]
+      },
+      {
+        "id": "orders",
+        "n": "3",
+        "title": "Orders Phase",
+        "page": 17,
+        "summary": "Spend Orders to activate Troopers. Each activation runs the Order Expenditure Sequence.",
+        "checks": [
+          { "id": "spend", "text": "Spend an Order from a Combat Group's Order Pool (or an Irregular / Tactical / Lieutenant Order) to activate one Trooper", "page": 14, "detail": "Tap “Spend Order” to run the 5-step Order Expenditure Sequence with the Reactive Player." },
+          { "id": "types", "text": "Order types: Regular, Irregular, Tactical, Lieutenant Special, Command Token (Tactical Use)", "page": 11, "detail": "Regular Orders are shared inside the Combat Group's Order Pool. An Irregular Order can only be spent on its own Trooper. A Tactical Order can only be spent on its Trooper. The Lieutenant Special Order may be spent on any Trooper of the Lieutenant's Combat Group." },
+          { "id": "unused", "text": "Unused Orders are lost at the end of the Turn", "page": 17, "detail": "You are not obliged to spend all Orders, but they cannot be saved for later Turns." }
+        ]
+      },
+      {
+        "id": "states",
+        "n": "4",
+        "title": "States Phase",
+        "page": 17,
+        "summary": "Resolve state and skill checks. No AROs are generated.",
+        "checks": [
+          { "id": "statechecks", "text": "Both players carry out all checks required by States or Skills (e.g. Stunned, Suppressive Fire end, scenario conditions)", "page": 17, "detail": "These rolls do not generate AROs. All Order Tokens still on the table are removed." }
+        ]
+      },
+      {
+        "id": "end",
+        "n": "5",
+        "title": "End of the Turn",
+        "page": 17,
+        "summary": "Close the Turn and pass priority.",
+        "checks": [
+          { "id": "newlt", "text": "If in Loss of Lieutenant, appoint a new Lieutenant now (at no cost)", "page": 18, "detail": "The new Lieutenant gains the Lieutenant Special Skill with no additional abilities. Irregular Troopers and REMs cannot be appointed." },
+          { "id": "pass", "text": "The Player Turn ends; the opponent becomes the Active Player (next Turn). After both players have played a Turn, the Round ends and a new Round begins with the same turn order.", "page": 16, "detail": "" }
+        ]
+      }
+    ]
+  },
+  "order": {
+    "title": "Order Expenditure Sequence",
+    "page": 14,
+    "intro": "Run these five steps every time the Active Player spends an Order to activate a Trooper. Both Skills of an Order are simultaneous: you declare them in order, but they take effect together.",
+    "steps": [
+      {
+        "id": "activation",
+        "code": "1",
+        "title": "Activation",
+        "owner": "active",
+        "page": 14,
+        "text": "The Active Player declares which Trooper will activate.",
+        "substeps": [
+          { "code": "1.1", "title": "Order expenditure", "text": "Remove the Order Token from the table (or mark it as spent). The type, status and expenditure of every Order is Open Information — tell your opponent which Order you spend, even if it is the Lieutenant Order." },
+          { "code": "1.2", "title": "Declaration of the First Skill", "text": "Declare the first Basic Short Skill (Move, Discover, Idle) or the Long Skill you want to use. If movement is declared, measure where the Trooper can move, choose the entire route, and place the Trooper at the final point of its movement." }
+        ],
+        "tips": [
+          { "text": "All details of a Skill must be specified when it is declared: weapon, ammunition, targets, route, the exact point of a shot along the route, etc.", "page": 14 },
+          { "text": "An Order is either: Basic Short Skill + Basic Short Skill, Basic Short Skill + Short Skill, or one Long Skill. Short Skills can never be combined with each other.", "page": 13 },
+          { "text": "If the Trooper is in a Marker state (Camouflaged / Impersonation / Holoecho…), remember that declaring an Attack, Look Out! or any Skill that requires a Roll cancels the Marker state for the entire Order.", "page": 157 }
+        ]
+      },
+      {
+        "id": "aro1",
+        "code": "2",
+        "title": "Reactive Player's AROs",
+        "owner": "reactive",
+        "page": 14,
+        "text": "Check which Reactive Troopers are eligible, then declare their AROs (Automatic Reaction Orders).",
+        "substeps": [
+          { "code": "2.1", "title": "ARO Check", "text": "The Reactive Player checks whether any Trooper or Game Element is eligible to declare an ARO. Players may measure from the Active Trooper to see whether any enemy is inside the Zone of Control (ZoC), Line of Fire (LoF) or Hacking Area." },
+          { "code": "2.2", "title": "ARO Declaration", "text": "The Reactive Player declares the ARO of every eligible Trooper. Declaring is not compulsory, but an eligible Trooper who fails to declare forfeits the right to declare an ARO against this Order." }
+        ],
+        "tips": [
+          { "text": "An enemy can declare an ARO if: the Active Trooper activates within its LoF; within its ZoC or Hacking Area; it has a Special Skill, weapon or Equipment that allows reacting without LoF or ZoC; or it is affected by a Template Weapon or is the target of a Comms Attack.", "page": 13 },
+          { "text": "Each eligible enemy Trooper gets ONE ARO per Order, whatever the number of Skills the Active Trooper declared.", "page": 13 },
+          { "text": "A Trooper that does NOT have a valid ARO against the first Skill, but gains one against the second Skill, may declare its ARO at step 4.", "page": 13 },
+          { "text": "Against a Camouflaged or Impersonation Marker only Discover, Dodge, Look Out! and Reset may be declared. The Reactive Player may delay the ARO until the second Skill of the Order is declared; if the Marker does not reveal itself, the ARO is lost.", "page": 157 }
+        ]
+      },
+      {
+        "id": "second",
+        "code": "3",
+        "title": "Declaration of the Second Skill",
+        "owner": "active",
+        "page": 14,
+        "text": "The Active Player declares the second Short Skill of the Order, if applicable. If movement is declared, measure the move, choose the route and place the Trooper at the final point.",
+        "tips": [
+          { "text": "Skip this step if the Order is a single Long Skill.", "page": 13 },
+          { "text": "Alert!, any Basic Short Skill, Jump and Climb must already meet their Requirements when declared.", "page": 15 }
+        ]
+      },
+      {
+        "id": "aro2",
+        "code": "4",
+        "title": "Reactive Player's AROs (second check)",
+        "owner": "reactive",
+        "page": 14,
+        "text": "The Reactive Player now checks Troopers who could not declare an ARO at step 2.",
+        "substeps": [
+          { "code": "4.1", "title": "ARO Check", "text": "Check again for Troopers or Game Elements that gained eligibility because of the second Skill (new LoF, ZoC, Template, etc.)." },
+          { "code": "4.2", "title": "ARO Declaration", "text": "Declare the AROs of those Troopers. Troopers that were already eligible at step 2 and stayed silent have forfeited their ARO." }
+        ],
+        "tips": [
+          { "text": "A Trooper can still only declare one ARO per Order in total.", "page": 13 }
+        ]
+      },
+      {
+        "id": "resolution",
+        "code": "5",
+        "title": "Resolution",
+        "owner": "both",
+        "page": 14,
+        "text": "Check Requirements, measure ranges, determine MODs, then make the Rolls.",
+        "substeps": [
+          { "code": "5.0", "title": "Verify & roll", "text": "Check that the declared Skills and Equipment meet their Requirements. If a Skill does not meet its Requirements, it is cancelled and the Trooper performs an Idle instead (Disposable items declared are still spent). Measure ranges, work out every MOD, then make Normal or Face to Face Rolls." },
+          { "code": "5.1", "title": "Effects", "text": "Apply all effects of successful Skills and Equipment, including Saving Rolls and Dodge movement. Positive effects (e.g. healing, removing a State) are applied before negative ones received in the same Order." },
+          { "code": "5.2", "title": "Conclusion", "text": "Make Guts Rolls if required and apply their effects (and Alert!), then the Order ends." }
+        ],
+        "tips": [
+          { "text": "Face to Face Roll: both sides roll; a success cancels a lower enemy success. A Critical always wins over any non-critical success. A tie cancels both — the Order is still spent.", "page": 37 },
+          { "text": "Saving Roll Success Value = ARM (or BTS) + weapon PS + 3 if in Partial Cover + other MODs. Roll equal or under to save; a Critical Saving Roll always saves.", "page": 37 },
+          { "text": "BS Attack MODs: Range MOD from the weapon chart; −3 BS if the target is in Partial Cover; Total Cover forbids the attack; beyond the weapon's maximum range the attack automatically fails; −6 BS against a target engaged in CC for each allied Trooper engaged in that CC.", "page": 39 },
+          { "text": "If the target is in Partial Cover it also gains +3 to its Saving Roll.", "page": 41 }
+        ]
+      }
+    ],
+    "aro": {
+      "title": "ARO Quick Reference",
+      "page": 13,
+      "eligible": [
+        "An enemy Trooper activates within its Line of Fire (LoF).",
+        "An enemy Trooper activates within its Zone of Control (ZoC) or Hacking Area.",
+        "It has a Special Skill, weapon or Equipment that lets it react without LoF or ZoC.",
+        "It is affected by a Template Weapon, or is the target of a Comms Attack."
+      ],
+      "rules": [
+        "One ARO per eligible Trooper per Order.",
+        "AROs are declared immediately after the Active Player declares the Long Skill or the first Basic Short Skill.",
+        "A Trooper that fails to declare when eligible forfeits its ARO for that Order.",
+        "All AROs are simultaneous with the Active Trooper's Skills.",
+        "Common ARO options: BS Attack, CC Attack, Dodge, Discover, Reset, Look Out!, Reload, Place Deployable, Hacking programs.",
+        "Troopers in a Marker state can only be targeted by Discover, Dodge, Look Out! or Reset."
+      ]
+    }
+  },
+  "gotchas": [
+    { "id": "g1", "title": "Orders are Open Information", "text": "The type, status and expenditure of every Order (Regular, Irregular, Tactical, Lieutenant, Combat Group, spent or not) is open. Always tell your opponent when you spend an Order and which one.", "page": 14 },
+    { "id": "g2", "title": "Both Skills happen at the same time", "text": "Move + BS Attack lets you shoot at any point along the route, not just the start or the end. The same applies to your opponent's ARO.", "page": 13 },
+    { "id": "g3", "title": "A tie spends the Order", "text": "In a Face to Face Roll, a tie (even Critical vs Critical) cancels both rolls, no effects apply, and the Order is still spent.", "page": 37 },
+    { "id": "g4", "title": "Unconscious vs Dead", "text": "Equal to VITA/STR in Wounds → Unconscious. More Wounds than VITA/STR → Dead. A Trooper who is already Unconscious and takes more Wounds dies.", "page": 38 },
+    { "id": "g5", "title": "Guts Roll at the end of the Order", "text": "A Trooper that survived an attack which caused States or Saving Rolls makes a Normal WIP Roll at the very end of the Order. On a failure it must first move up to 2\" to leave all attackers' LoF, else move up to 2\" to gain Cover, else go Prone. The owner may choose to fail it. No Guts Roll when Engaged, in a Null/IMM State, or when the attack has no PS and causes no State.", "page": 38 },
+    { "id": "g6", "title": "Partial Cover helps both sides", "text": "The attacker gets −3 BS; the target gets +3 to its Saving Roll.", "page": 41 },
+    { "id": "g7", "title": "Shooting into Close Combat", "text": "−6 MOD to the BS Attack for each allied Trooper engaged in that CC.", "page": 40 },
+    { "id": "g8", "title": "Isolated can trigger Loss of Lieutenant", "text": "If your Lieutenant is Isolated, at the start of your next Active Turn the army enters Loss of Lieutenant unless the State is cancelled first.", "page": 168 },
+    { "id": "g9", "title": "Stunned does not stop Saving Rolls", "text": "Stunned Troopers cannot declare Attacks and take −3 to every Roll except Saving Rolls. VITA Troopers need a Doctor, STR Troopers an Engineer.", "page": 170 },
+    { "id": "g10", "title": "Requirements fail → Idle, Disposable still spent", "text": "If a declared Skill does not meet its Requirements at Resolution, it is cancelled and the Trooper performs an Idle; any Disposable item declared is lost.", "page": 15 },
+    { "id": "g11", "title": "Unused Orders are lost", "text": "Orders not spent during the Orders Phase do not carry over to the next Turn. All Order Tokens are removed in the States Phase.", "page": 17 },
+    { "id": "g12", "title": "Retreat! at 25% Victory Points or less", "text": "If your Victory Points are 25% of the army list or less at the start of your Turn, your army enters the Retreat! situation and its Troopers enter Retreat! State.", "page": 170 }
+  ],
+  "states": [
+    { "id": "camouflaged", "name": "Camouflaged", "kind": "Marker", "section": "s273", "page": 157, "short": "Trooper is replaced by a CAMO Marker; must be Discovered before it can be attacked. Only Discover, Dodge, Look Out! and Reset can be declared against it." },
+    { "id": "dead", "name": "Dead", "kind": "Null", "section": "s274", "page": 159, "short": "Trooper is removed from the table and its Combat Group; it generates no more Orders." },
+    { "id": "decoy", "name": "Decoy", "kind": "Marker", "section": "s275", "page": 159, "short": "Trooper with Decoy deploys up to two extra Decoy Markers; replicas are removed when Discovered, hit or contacted." },
+    { "id": "disconnected", "name": "Disconnected", "kind": "Null", "section": "s276", "page": 160, "short": "Peripheral whose Controller is Isolated/in a Null State or out of Coherency: cannot be activated, declare Orders or AROs, earns no Victory Points. Automatic Skills stop working except Peripheral." },
+    { "id": "engaged", "name": "Engaged", "kind": "State", "section": "s277", "page": 160, "short": "In Silhouette contact with an enemy: counts as Close Combat. May only declare Berserk, CC Attack, Dodge, Idle, Reset or CC-specific Skills, and cannot trace LoF outside the CC. No Guts Rolls." },
+    { "id": "foxhole", "name": "Foxhole", "kind": "State", "section": "s278", "page": 161, "short": "Sapper's hole: Silhouette 3 (or higher), Partial Cover in a 360° arc, and Prone. Cancels for free at the start of a Movement-labelled Skill." },
+    { "id": "hidden", "name": "Hidden Deployment", "kind": "State", "section": "s279", "page": 161, "short": "Position written down, no model on the table. Contributes no Order to the pool (only the Trooper's own Order when it enters play). Cancels when the Trooper declares an Order/ARO or is Discovered." },
+    { "id": "holoecho", "name": "Holoecho", "kind": "Marker", "section": "s280", "page": 162, "short": "Holoprojector bearer is represented by up to three Holoechoes (1 real, the rest decoys) kept in Coherency. Echoes count as Troopers for LoF and AROs; Discover to find the real one." },
+    { "id": "holomask", "name": "HoloMask", "kind": "State", "section": "s281", "page": 164, "short": "Trooper is represented by the model of another Trooper of the same faction and Silhouette; Discover to reveal." },
+    { "id": "imm-a", "name": "Immobilized-A", "kind": "State", "section": "s282", "page": 164, "short": "Cannot declare any Skill or ARO except Dodge at −6 PH. Still generates Orders. Engineer can cancel it." },
+    { "id": "imm-b", "name": "Immobilized-B", "kind": "State", "section": "s283", "page": 165, "short": "Cannot declare any Skill, Attack or ARO except Reset at −3 WIP. Still generates Orders. Engineer can cancel it." },
+    { "id": "impersonation", "name": "Impersonation", "kind": "Marker", "section": "s284", "page": 166, "short": "Trooper is replaced by an IMP-1 or IMP-2 Marker that enemies perceive as an ally. Discover (IMP-1 at −3) to reveal." },
+    { "id": "isolated", "name": "Isolated", "kind": "State", "section": "s285", "page": 168, "short": "Hacking Device, Repeaters and Hacking Programs are disabled; the Trooper cannot contribute Orders, join Fireteams or Coordinated Orders, and an Isolated Lieutenant triggers Loss of Lieutenant." },
+    { "id": "normal", "name": "Normal", "kind": "State", "section": "s286", "page": 168, "short": "Default state: generates 1 Order and counts for Victory Points." },
+    { "id": "possessed", "name": "Possessed", "kind": "Null", "section": "s287", "page": 169, "short": "Trooper fights for the opponent's Combat Group, using the Possessed profile; contributes no Orders. Can be cancelled with 1 Command Token in the Tactical Phase." },
+    { "id": "prone", "name": "Prone", "kind": "State", "section": "s288", "page": 169, "short": "Silhouette X; movement halved; can be entered/left with a Movement-labelled Skill at start or end of movement." },
+    { "id": "retreat", "name": "Retreat!", "kind": "State", "section": "s289", "page": 170, "short": "Army at 25% points or less: Troopers may only use Basic Short Skills, Cautious Movement, Dodge or Reset." },
+    { "id": "sepsitorized", "name": "Sepsitorized", "kind": "Null", "section": "s290", "page": 170, "short": "Trooper leaves its Combat Group, generates no Orders and fights for the enemy; does not count for Victory Points." },
+    { "id": "stunned", "name": "Stunned", "kind": "State", "section": "s291", "page": 170, "short": "Cannot declare Attacks; −3 to every Roll except Saving Rolls. Doctor (VITA) or Engineer (STR) can cancel it; auto-cancels in the States Phase." },
+    { "id": "suppressive-fire", "name": "Suppressive Fire", "kind": "State", "section": "s292", "page": 171, "short": "Enemies within 24\" take −3 to their Attribute in Face to Face Rolls against the Trooper; the Trooper reacts with the SF Mode profile (B3). Cancelled when it declares an Order or any other ARO." },
+    { "id": "targeted", "name": "Targeted", "kind": "State", "section": "s293", "page": 171, "short": "BS Attacks, Comms Attacks and Discover against the Trooper gain +3; the Trooper takes −3 WIP to Reset, and cannot use Cautious Movement or Stealth." },
+    { "id": "unconscious", "name": "Unconscious", "kind": "Null", "section": "s294", "page": 172, "short": "Cannot declare Orders or AROs; automatically Prone; generates no Orders; does not count for Victory Points; still belongs to its Combat Group." },
+    { "id": "unloaded", "name": "Unloaded", "kind": "State", "section": "s295", "page": 172, "short": "The weapon or Equipment has run out of Disposable ammunition and can no longer be used; Reload cancels it." }
+  ],
+  "skills": {
+    "title": "Skills & AROs Reference",
+    "page": 191,
+    "groups": [
+      { "name": "Basic Short Skills", "note": "Can be declared twice, or combined with another Basic Short Skill or a Short Skill.", "items": [["Discover", "Common", 77], ["Idle", "Common", 80], ["Move", "Common", 29]] },
+      { "name": "Short Skills", "note": "Can only be combined with a Basic Short Skill. Never with another Short Skill.", "items": [["Activate Disco Ball", "Equipment", 71], ["BS Attack", "Common", 39], ["Carbonite", "Hacking", 59], ["CC Attack", "Common", 51], ["Controlled Jump", "Hacking", 59], ["Deactivator", "Equipment", 121], ["Doctor", "Special", 90], ["Dodge", "Common", 79], ["Engineer", "Special", 91], ["Forward Observer", "Special", 92], ["Gizmokit", "Equipment", 123], ["Medikit", "Equipment", 124], ["Morpho-Scan", "Special", 103], ["Oblivion", "Hacking", 60], ["Place Deployable", "Common", 82], ["Reload", "Common", 83], ["Reset", "Common", 85], ["Sensor", "Special", 111], ["Spotlight", "Hacking", 60], ["Total Control", "Hacking", 61], ["Trinity", "Hacking", 61], ["White Noise", "Hacking", 61], ["Zero Pain", "Hacking", 61]] },
+      { "name": "Long Skills", "note": "Use the whole Order; cannot be combined with any other Skill.", "items": [["Assisted Fire", "Hacking", 59], ["Berserk", "Special", 86], ["Cautious Movement", "Common", 32], ["Cybermask", "Hacking", 59], ["Combat Jump", "Special", 89], ["Climb", "Common", 32], ["Enhanced Reaction", "Hacking", 60], ["Fairy Dust", "Hacking", 60], ["Intuitive Attack", "Common", 49], ["Jump", "Common", 34], ["Parachutist", "Special", 105], ["Sapper", "Special", 111], ["Speculative Attack", "Common", 48], ["Suppressive Fire", "Common", 85], ["Triangulated Fire", "Special", 118]] },
+      { "name": "AROs (Automatic Reaction Orders)", "note": "One ARO per eligible Trooper per enemy Order.", "items": [["BS Attack", "Common", 39], ["Carbonite", "Hacking", 59], ["CC Attack", "Common", 51], ["Controlled Jump", "Hacking", 59], ["Discover", "Common", 77], ["Dodge", "Common", 79], ["Forward Observer", "Special", 92], ["Look Out!", "Common", 81], ["Oblivion", "Hacking", 60], ["Place Deployable", "Common", 82], ["Reload", "Common", 83], ["Reset", "Common", 85], ["Spotlight", "Hacking", 60], ["Total Control", "Hacking", 61], ["Trinity", "Hacking", 61], ["Zero Pain", "Hacking", 61]] }
+    ]
+  },
+  "charts": {
+    "ammo": {
+      "title": "Ammunition",
+      "page": 193,
+      "note": "* Use ARM or BTS depending on the ammunition and the target's profile, as shown in the weapon's Saving Roll Attribute column.",
+      "columns": ["Ammo", "Saving Roll", "SR No.", "Special Effect"],
+      "rows": [
+        ["N", "ARM / BTS *", "1", "—"],
+        ["AP", "ARM / BTS *", "1", "Halves the target's ARM or BTS Attribute."],
+        ["DA", "ARM / BTS *", "2", "—"],
+        ["E/M", "BTS", "2", "State: Isolated; State: IMM-B. Against HI, REM, VH and TAG it halves the target's BTS Attribute."],
+        ["ECLIPSE", "—", "—", "Blocks LoF. Non-Lethal. Reflective."],
+        ["EXP", "ARM / BTS *", "3", "—"],
+        ["PARA", "PH-6", "1", "State: IMM-A."],
+        ["SHOCK", "ARM / BTS *", "1", "Bypasses Unconscious."],
+        ["SMOKE", "—", "—", "Blocks LoF. Non-Lethal."],
+        ["STUN", "ARM / BTS *", "1", "State: Stunned."],
+        ["T2", "ARM / BTS *", "1", "Inflicts 2 Wounds."]
+      ]
+    },
+    "hacking": {
+      "title": "Hacking Programs",
+      "page": 193,
+      "columns": ["Program", "Atk MOD", "Opp MOD", "PS", "B", "Target", "Skill Type", "Special"],
+      "rows": [
+        ["Assisted Fire", "—", "—", "—", "—", "REM", "Long Skill", "Target gains Marksmanship."],
+        ["Carbonite", "0", "0", "7", "2", "TAG, HI, REM, Hacker, VH", "Short Skill / ARO", "DA ammo, State: IMM-B, Non-Lethal."],
+        ["Controlled Jump", "—", "—", "—", "—", "TAG, HI, REM, Hacker, VH", "Short Skill / ARO", "+3/−3 PH MOD to all Troopers performing Combat Jump."],
+        ["Cybermask", "—", "—", "—", "—", "TAG, HI, REM, Hacker, VH", "Long Skill", "Replace the Hacker with an Impersonation-2 Marker."],
+        ["Enhanced Reaction", "—", "—", "—", "—", "REM", "Long Skill", "Target gains B2 in ARO."],
+        ["Fairy Dust", "—", "—", "—", "—", "TAG, HI, REM, VH", "Long Skill", "Targets gain the Firewall MODs."],
+        ["Oblivion", "0", "0", "4", "2", "TAG, HI, REM, Hacker, VH", "Short Skill / ARO", "AP ammo, Non-Lethal, State: Isolated."],
+        ["Spotlight", "0", "0", "5", "2", "TAG, HI, REM, Hacker, VH", "Short Skill / ARO", "AP ammo, State: Targeted, Non-Lethal."],
+        ["Total Control", "0", "0", "4", "1", "TAG", "Short Skill / ARO", "DA ammo, Non-Lethal, State: Possessed/Normal."],
+        ["Trinity", "+3", "0", "6", "3", "Hacker", "Short Skill / ARO", "Target suffers 1 Wound for each failed SR."],
+        ["White Noise", "—", "—", "—", "1", "TAG, HI, REM, Hacker, VH", "Short Skill", "NFB, Reflective: Circular Template."],
+        ["Zero Pain", "0", "−3", "—", "2", "TAG, HI, REM, Hacker, VH", "Short Skill / ARO", "Nullifies Comms Attack, B2 in ARO, Non-Lethal."]
+      ]
+    },
+    "hackingDevices": {
+      "title": "Programs by Hacking Device",
+      "page": 194,
+      "columns": ["Device", "Loaded programs"],
+      "rows": [
+        ["Hacking Device", "Carbonite, Spotlight, Total Control, Oblivion"],
+        ["Hacking Device Plus", "Carbonite, Spotlight, Total Control, Oblivion, White Noise, Cybermask"],
+        ["Killer Hacking Device", "Trinity, Cybermask"],
+        ["EVO Hacking Device", "Assisted Fire, Enhanced Reaction, Fairy Dust, Controlled Jump"]
+      ]
+    },
+    "retreat": {
+      "title": "Retreat! Chart",
+      "page": 195,
+      "columns": ["Total Army Points", "Victory Points (25% of the army list)"],
+      "rows": [
+        ["400", "100 points or less"],
+        ["350", "88 points or less"],
+        ["300", "75 points or less"],
+        ["250", "63 points or less"],
+        ["200", "50 points or less"],
+        ["150", "38 points or less"]
+      ]
+    },
+    "fireteams": {
+      "title": "Fireteam Bonuses",
+      "page": 195,
+      "columns": ["Fireteam Level", "Bonus", "Requirements"],
+      "rows": [
+        ["Level 1", "Fireteam Troopers are activated with a single Regular Order", "The Troopers can all belong to different units."],
+        ["Level 2", "BS Attack (+1SD) Skill", "At least 2 Troopers belong to the same unit."],
+        ["Level 3", "+3 Discover and +1 Dodge", "At least 3 Troopers belong to the same unit."],
+        ["Level 4", "+1 BS Attack", "At least 4 Troopers belong to the same unit."],
+        ["Level 5", "Sixth Sense", "All 5 Troopers belong to the same unit."]
+      ]
+    }
+  }
+}

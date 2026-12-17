@@ -1,0 +1,129 @@
+export type Block =
+  | { k: 'p' | 'sub' | 'ul'; text: string }
+  | { k: 'callout'; label: string; text: string };
+
+export interface RuleSection {
+  id: string;
+  title: string;
+  module: string;
+  page: number;
+  level: number;
+  blocks: Block[];
+}
+
+export interface Weapon {
+  category: string;
+  name: string;
+  ranges: Record<string, string | null> | null;
+  ps: string;
+  b: string;
+  ammo: string;
+  sr: string;
+  nsr: string;
+  traits: string;
+  page: number;
+  profile?: string;
+}
+
+export interface Tip {
+  text: string;
+  page?: number;
+}
+
+export interface TurnCheck {
+  id: string;
+  text: string;
+  page?: number;
+  detail?: string;
+}
+
+export interface TurnStep {
+  id: string;
+  n: string;
+  title: string;
+  page: number;
+  summary: string;
+  checks: TurnCheck[];
+}
+
+export interface OrderSubStep {
+  code: string;
+  title: string;
+  text: string;
+}
+
+export interface OrderStep {
+  id: string;
+  code: string;
+  title: string;
+  owner: 'active' | 'reactive' | 'both';
+  page: number;
+  text: string;
+  substeps?: OrderSubStep[];
+  tips?: Tip[];
+}
+
+export interface SetupStep {
+  id: string;
+  title: string;
+  page: number;
+  text: string;
+  tips: string[];
+}
+
+export interface StateEntry {
+  id: string;
+  name: string;
+  kind: string;
+  section: string;
+  page: number;
+  short: string;
+}
+
+export interface Gotcha {
+  id: string;
+  title: string;
+  text: string;
+  page: number;
+}
+
+export interface Chart {
+  title: string;
+  page: number;
+  note?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface Content {
+  game: { title: string; subtitle: string; source: string };
+  setup: { title: string; intro: string; steps: SetupStep[] };
+  turn: { title: string; page: number; intro: string; steps: TurnStep[] };
+  order: {
+    title: string;
+    page: number;
+    intro: string;
+    steps: OrderStep[];
+    aro: { title: string; page: number; eligible: string[]; rules: string[] };
+  };
+  gotchas: Gotcha[];
+  states: StateEntry[];
+  skills: {
+    title: string;
+    page: number;
+    groups: { name: string; note: string; items: [string, string, number][] }[];
+  };
+  charts: {
+    ammo: Chart;
+    hacking: Chart;
+    hackingDevices: Chart;
+    retreat: Chart;
+    fireteams: Chart;
+  };
+}
+
+export interface Data {
+  content: Content;
+  rules: RuleSection[];
+  weapons: Weapon[];
+}

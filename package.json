@@ -1,0 +1,21 @@
+{
+  "name": "order-expenditure",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Order Expenditure — a lightweight offline play aid for Infinity N5 core rules",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "extract": "python scripts/extract_rules.py && python scripts/extract_tables.py"
+  },
+  "dependencies": {
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
