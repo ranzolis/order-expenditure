@@ -40,7 +40,7 @@ The Vite `base` is `./`, so the build works from any sub-path. GitHub Pages serv
 
 | Tab | Contents |
 | --- | --- |
-| **Play** | Pre-game setup (first player, Orders per player, Command Tokens, player names), then the 5-phase turn tracker (Tactical → Impetuous → Orders → States → End of the Turn) with checklists, per-turn Order counters, Command Tokens, d20 roller and the 5-step **Order Expenditure** wizard (Activation → AROs → Second Skill → second ARO check → Resolution). Orders can be refunded while still on step 1. |
+| **Play** | Pre-game setup (first player, Orders per player, Command Tokens, player names), then the 5-phase turn tracker (Tactical → Impetuous → Orders → States → End of the Turn) with checklists, per-turn Order counters, Command Tokens (4 per player per game), d20 roller and the **Activation chooser**: single Trooper (Regular / Irregular / Tactical / Lieutenant Special Order), group activations — **Coordinated Order** (1 Order + 1 Command Token, up to 4 Troopers) and **Fireteam Order** — plus free **Impetuous** activations in the Impetuous Phase. Group activations open a briefing screen (cost, Requirements, Effects, optional note such as Spearhead or Fireteam Leader), then all run the 5-step **Order Expenditure** wizard (Activation → AROs → Second Skill → second ARO check → Resolution) with kind-specific reminders. Cancelling on step 1 refunds the Order / Command Token; closing with ✕ keeps it spent. |
 | **Rules** | Instant search across the full rulebook text, 23 Game States, 175 weapons and the common-mistakes list; browse by chapter; view any rulebook page by number (`#/ref/page/39`); weapons chart with range bands/MODs (`#/ref/weapons?w=Combi%20Rifle`). |
 | **Charts** | Skills & AROs, Ammunition, Hacking programs, Hacking devices, Retreat!, Fireteams. |
 
@@ -82,6 +82,6 @@ python scripts/make_icons.py
 
 ## Notes
 
-- Rules text is embedded for **personal use only** (so the aid works offline at the table). Do not publish the built site with the rulebook text publicly; share it privately.
+- Rules text is embedded so the aid works offline at the table, for personal, non-commercial use. Infinity and its rules are © Corvus Belli; the extracted text is a reference aid, not a replacement for the rulebook.
 - The wizard is a checklist/decision aid, not a rules engine: it never rolls automatically, never enforces legality, and makes no assumptions about your army list.
 - No army-list import in this version; the state model is kept small and could anticipate it later.

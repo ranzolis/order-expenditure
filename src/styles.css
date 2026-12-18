@@ -1207,3 +1207,130 @@ table.data td.num {
     margin-bottom: 0;
   }
 }
+
+/* ---------- activation chooser ---------- */
+
+.chooser-sheet {
+  max-width: 620px;
+}
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+button.opt {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+  text-align: left;
+  height: auto;
+  min-height: 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+button.opt.primary {
+  background: linear-gradient(180deg, rgba(92, 200, 255, 0.16), rgba(92, 200, 255, 0.07));
+  border-color: rgba(92, 200, 255, 0.4);
+  box-shadow: none;
+  color: var(--text);
+}
+
+button.opt:disabled {
+  opacity: 0.45;
+}
+
+.opt-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.opt-top b {
+  font-size: 0.96rem;
+  margin-right: 2px;
+}
+
+.opt .small {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* ---------- wizard: activation kinds ---------- */
+
+.field.note-field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.field.note-field label {
+  flex: none;
+}
+
+.cost-line {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 180, 84, 0.1);
+  border: 1px solid rgba(255, 180, 84, 0.28);
+  color: #ffd9a3;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.kind-h {
+  margin: 14px 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+ul.kind-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.kind-list li {
+  margin-bottom: 4px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.kind-hint {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.tips.kind-tips {
+  margin-top: 10px;
+}
+
+.tips.kind-tips li {
+  background: rgba(255, 180, 84, 0.07);
+  border-color: rgba(255, 180, 84, 0.22);
+}
+
+.tips.kind-tips li::before {
+  content: '★';
+  background: var(--accent);
+  color: #241300;
+  font-size: 9px;
+}

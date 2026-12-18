@@ -26,7 +26,7 @@
         "page": 16,
         "summary": "Quick checks before activating any Trooper.",
         "checks": [
-          { "id": "cmd", "text": "Executive Use of Command Tokens", "page": 16, "detail": "You may spend Command Tokens now (e.g. cancel a Possessed State, or other Executive Use options). Tactical use comes later, when spending Orders." },
+          { "id": "cmd", "text": "Executive Use of Command Tokens", "page": 16, "detail": "For each Command Token spent now (Executive Use): permanently move an allied Trooper and all their Peripherals to another Combat Group (max 10 members), or cancel the Possessed State of an allied Trooper." },
           { "id": "retreat", "text": "Retreat! Check", "page": 17, "detail": "Count your Victory Points. If you have 25% of the army list's points or less, your army enters the Retreat! situation (see Retreat! chart). Affected Troopers enter Retreat! State." },
           { "id": "lieutenant", "text": "Loss of Lieutenant check", "page": 18, "detail": "If your Lieutenant is not on the table, or is in a Null State (Unconscious, Dead, Sepsitorized…) or Isolated, Loss of Lieutenant is automatically declared: every Trooper in your list counts as Irregular until you appoint a new Lieutenant at the end of this Turn." },
           { "id": "orders", "text": "Order count", "page": 17, "detail": "For each Regular Trooper on the table that is not in a Null State, add 1 Regular Order to its Combat Group's Order Pool. Each Irregular Trooper gets its own Irregular Order Token. An active Lieutenant adds the Special Lieutenant Order. Each Trooper with Tactical Awareness adds a Tactical Order. Undeployed Troopers contribute nothing." }
@@ -49,8 +49,8 @@
         "page": 17,
         "summary": "Spend Orders to activate Troopers. Each activation runs the Order Expenditure Sequence.",
         "checks": [
-          { "id": "spend", "text": "Spend an Order from a Combat Group's Order Pool (or an Irregular / Tactical / Lieutenant Order) to activate one Trooper", "page": 14, "detail": "Tap “Spend Order” to run the 5-step Order Expenditure Sequence with the Reactive Player." },
-          { "id": "types", "text": "Order types: Regular, Irregular, Tactical, Lieutenant Special, Command Token (Tactical Use)", "page": 11, "detail": "Regular Orders are shared inside the Combat Group's Order Pool. An Irregular Order can only be spent on its own Trooper. A Tactical Order can only be spent on its Trooper. The Lieutenant Special Order may be spent on any Trooper of the Lieutenant's Combat Group." },
+          { "id": "spend", "text": "Spend an Order to activate: one Trooper, a Coordinated Order group, or a Fireteam", "page": 14, "detail": "Tap “Activate Troopers…” and pick the type of activation. Every activation runs the 5-step Order Expenditure Sequence with the Reactive Player." },
+          { "id": "types", "text": "Order types: Regular, Irregular, Tactical, Lieutenant Special — plus Coordinated Order (1 Order + 1 Command Token) and Fireteam Order", "page": 11, "detail": "Regular Orders are shared inside the Combat Group's Order Pool. An Irregular Order can only be spent on its own Trooper. A Tactical Order (Tactical Awareness) or a Lieutenant Special Order is kept for the Trooper's own use; an NCO can replace the Lieutenant Order with a Tactical Order, and an NCO or Tactical Awareness Fireteam Leader can spend a Tactical Order to activate their Fireteam. Coordinated Orders and Fireteams activate a group of Troopers with a single Order." },
           { "id": "unused", "text": "Unused Orders are lost at the end of the Turn", "page": 17, "detail": "You are not obliged to spend all Orders, but they cannot be saved for later Turns." }
         ]
       },
@@ -181,6 +181,140 @@
         "Common ARO options: BS Attack, CC Attack, Dodge, Discover, Reset, Look Out!, Reload, Place Deployable, Hacking programs.",
         "Troopers in a Marker state can only be targeted by Discover, Dodge, Look Out! or Reset."
       ]
+    }
+  },
+  "activations": {
+    "orderTypes": {
+      "regular": { "title": "Regular Order", "badge": "Order Pool", "page": 11, "summary": "Spend 1 Regular Order from a Combat Group's Order Pool to activate any one Trooper of that Combat Group." },
+      "irregular": { "title": "Irregular Order", "badge": "Own Trooper only", "page": 11, "summary": "Spend an Irregular Trooper's own Irregular Order on that Trooper only. It never enters an Order Pool." },
+      "tactical": { "title": "Tactical Order", "badge": "Own Trooper · Fireteam", "page": 11, "summary": "Spend a Tactical Order (from Tactical Awareness, or an NCO replacing the Lieutenant Order) on its own Trooper. A Fireteam Leader may spend it to activate their Fireteam as if it were a Regular Order." },
+      "lieutenant": { "title": "Lieutenant Special Order", "badge": "Own Trooper only", "page": 11, "summary": "Spend the Lieutenant's Special Order on the Lieutenant. It never enters an Order Pool; an NCO may replace it with a Tactical Order." }
+    },
+    "kinds": {
+      "single": {
+        "label": "Single Trooper",
+        "short": "1 Order",
+        "page": 14
+      },
+      "coordinated": {
+        "label": "Coordinated Order",
+        "short": "1 Order + 1 Command Token",
+        "title": "Coordinated Order",
+        "page": 129,
+        "cost": "Cost: 1 Regular Order from the participating Troopers' Order Pool + 1 Command Token. Orders Phase only.",
+        "summary": "Up to 4 Troopers of the same Combat Group and Training (Regular/Irregular) act as one, declaring and executing the exact same sequence of Skills.",
+        "noteLabel": "Spearhead (optional)",
+        "notePlaceholder": "Trooper named as the Spearhead",
+        "requirements": [
+          "Spend 1 Command Token and 1 Regular Order from the Order Pool of the participating Troopers' Combat Group.",
+          "Up to 4 Troopers can participate; all must have the same Training (Regular/Irregular) and belong to the same Combat Group.",
+          "Name one participating Trooper as the Spearhead and place the Spearhead Token beside them.",
+          "Peripherals and their Controllers cannot participate. Members of a Fireteam cannot be part of a Coordinated Order."
+        ],
+        "effects": [
+          "All participants declare and execute the exact same sequence of Skills. If a Skill demands a target, all must act against the same single target.",
+          "Spearhead: uses half the indicated Burst (B) of their weapon, Equipment or Skill, rounded up. All other participants have their B reduced to 1.",
+          "Each reactive Trooper chooses only one of the activated Troopers as their target (they are not obliged to pick the same one).",
+          "A participant who does not meet the Requirements of a declared Skill performs an Idle, while the others may act normally.",
+          "CC Attack: only the Spearhead performs the CC Attack, with +1 B for each allied Trooper in Silhouette contact with the target.",
+          "Remove the Spearhead Token when the Coordinated Order ends."
+        ],
+        "tips": {
+          "0": [
+            "One Skill sequence for all participants; they may perform the same Skill differently (e.g. each fires their own weapon in a Coordinated BS Attack).",
+            "If the Skill requires a target, every participant must act against the same single target."
+          ],
+          "1": [
+            "Each reactive Trooper may target only one of the Troopers activated by the Coordinated Order (not necessarily the same one). All AROs are simultaneous."
+          ],
+          "2": [
+            "A participant that cannot meet the Requirements performs an Idle while the others may act normally.",
+            "Burst check: Spearhead uses half its B rounded up; every other participant has B = 1."
+          ],
+          "4": [
+            "CC Attack: only the Spearhead attacks, adding +1 B per allied participant in Silhouette contact with the target.",
+            "Coordinated Doctor / MediKit / Engineer on a common target succeeds if any participant succeeds. Targetless or Deployable traits do not have to target the same point."
+          ]
+        }
+      },
+      "fireteam": {
+        "label": "Fireteam Order",
+        "short": "1 Order",
+        "title": "Fireteam Order",
+        "page": 134,
+        "cost": "Cost: 1 Regular Order from the Fireteam members' Order Pool. Orders Phase only.",
+        "summary": "One Regular Order activates the whole Fireteam (2 to 5 Troopers) as a single group led by the Fireteam Leader.",
+        "noteLabel": "Fireteam Leader (optional)",
+        "notePlaceholder": "Trooper bearing the Fireteam Leader Token",
+        "requirements": [
+          "Spend 1 Regular Order from the Order Pool of the Fireteam members' Combat Group.",
+          "Nominate one Fireteam member as the Fireteam Leader and place the Fireteam Leader Token beside them.",
+          "All members must observe Coherency with the Leader and belong to the same Combat Group (see Fireteam Integrity).",
+          "A Fireteam member with NCO or Tactical Awareness can spend a Tactical Order to become the Leader and activate the Fireteam as if a Regular Order had been spent."
+        ],
+        "effects": [
+          "All Fireteam members are activated with the Fireteam Order.",
+          "If the Fireteam declares Reset or any Skill with the Movement Label, the Leader and all members declare and perform it.",
+          "For any other Skill, only the Leader declares and performs it; the other members declare Idle and grant the Leader the Fireteam Bonuses of their Fireteam Level.",
+          "A member who does not meet the Requirements or does not have the Skill performs an Idle; the others act normally.",
+          "Each reactive Trooper can target only one of the Fireteam members, not necessarily the same one."
+        ],
+        "tips": {
+          "0": [
+            "Check Coherency: every member must be inside the Leader's ZoC; a member who breaks Coherency leaves the Fireteam immediately.",
+            "Check Fireteam Integrity before spending the Order (Leader in Null or Isolated State, Suppressive Fire, Marker states… see p. 134)."
+          ],
+          "1": [
+            "Each reactive Trooper may target only one Fireteam member. A member that declares an ARO different from the Fireteam's ARO leaves the Fireteam."
+          ],
+          "2": [
+            "Movement Label Skills and Reset: the whole Fireteam performs them. Any other Skill: Leader only, the other members Idle and grant the Fireteam Bonuses."
+          ],
+          "4": [
+            "Apply the Fireteam Bonuses for the current number of members to the Leader (chart p. 195). Recalculate after any member is removed."
+          ]
+        }
+      },
+      "impetuous": {
+        "label": "Impetuous Activation",
+        "short": "Free",
+        "title": "Impetuous Activation",
+        "page": 97,
+        "cost": "Cost: no Order. Once per Impetuous Trooper, in the Impetuous Phase.",
+        "summary": "Each Trooper with the Impetuous Special Skill can be activated once during the Impetuous Phase without spending an Order — but the activation follows the full Order Expenditure Sequence.",
+        "noteLabel": "Impetuous Trooper (optional)",
+        "notePlaceholder": "Trooper with the Impetuous Special Skill",
+        "requirements": [
+          "Impetuous Phase only. Each Trooper with the Impetuous Special Skill may be activated once per Turn this way.",
+          "Removing the Impetuous Token counts as spending an Order on that Trooper: apply the Order Expenditure Sequence normally and give AROs as usual.",
+          "Allowed combinations: Move + CC Attack, Move + BS Attack, Move + Dodge, Move + Idle, Move + Move; Jump; Climb; Berserk; Skills with the Airborne Deployment Label; Skills that state they can be used in the Impetuous Phase.",
+          "With a Movement Label Skill the Trooper cancels Prone, must move its full MOV value and cannot enter Prone at the end of the movement."
+        ],
+        "effects": [
+          "Compulsory movement — perform the first option it can: enter Silhouette contact with an Enemy during the move; otherwise go towards the Enemy Deployment Zone without doubling back: use the full MOV, end as close as possible, or perform an Idle if it cannot end closer.",
+          "Once inside the Enemy Deployment Zone, it moves normally as long as it stays inside it.",
+          "A shorter move is only allowed to reach Silhouette contact with an Enemy, or when Special Terrain hinders Movement and forces Jump or Climb.",
+          "The Impetuous Token is removed when the Trooper is activated, or at the end of the Impetuous Phase if it was not activated."
+        ],
+        "tips": {
+          "0": [
+            "Free activation: no Order is taken from any pool, but removing the Impetuous Token counts as spending an Order on the Trooper.",
+            "Allowed combos: Move + CC Attack / BS Attack / Dodge / Idle / Move; Jump; Climb; Berserk; Airborne Deployment Skills; Skills usable in the Impetuous Phase.",
+            "If a Movement Label Skill is declared: cancel Prone, move the full MOV value, and do not end Prone."
+          ],
+          "1": [
+            "Because the activation counts as spending an Order, the Reactive Player declares AROs normally (one per eligible Trooper)."
+          ],
+          "2": [
+            "Movement must aim for Silhouette contact with an Enemy first; otherwise go towards the Enemy Deployment Zone without doubling back.",
+            "Use the full MOV; end as close to the Enemy Deployment Zone as possible; if it cannot end closer, it performs an Idle instead.",
+            "A shorter move is only allowed to reach Silhouette contact or when terrain forces Jump/Climb."
+          ],
+          "4": [
+            "Remove the Impetuous Token at the end of the activation. Any Impetuous Trooper not activated loses its token at the end of the Impetuous Phase."
+          ]
+        }
+      }
     }
   },
   "gotchas": [

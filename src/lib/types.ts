@@ -95,6 +95,30 @@ export interface Chart {
   rows: string[][];
 }
 
+export type OrderType = 'regular' | 'irregular' | 'tactical' | 'lieutenant';
+
+export interface OrderTypeInfo {
+  title: string;
+  badge: string;
+  page: number;
+  summary: string;
+}
+
+export interface ActivationKindInfo {
+  label: string;
+  short: string;
+  title?: string;
+  page: number;
+  cost?: string;
+  summary?: string;
+  noteLabel?: string;
+  notePlaceholder?: string;
+  requirements?: string[];
+  effects?: string[];
+  /** Kind-specific reminders keyed by wizard step index ("0".."4"). */
+  tips?: Record<string, string[]>;
+}
+
 export interface Content {
   game: { title: string; subtitle: string; source: string };
   setup: { title: string; intro: string; steps: SetupStep[] };
@@ -105,6 +129,10 @@ export interface Content {
     intro: string;
     steps: OrderStep[];
     aro: { title: string; page: number; eligible: string[]; rules: string[] };
+  };
+  activations: {
+    orderTypes: Record<OrderType, OrderTypeInfo>;
+    kinds: Record<'single' | 'coordinated' | 'fireteam' | 'impetuous', ActivationKindInfo>;
   };
   gotchas: Gotcha[];
   states: StateEntry[];

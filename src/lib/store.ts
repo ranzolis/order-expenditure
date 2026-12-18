@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { OrderType } from './types';
+
+export type ActivationKind = 'single' | 'coordinated' | 'fireteam' | 'impetuous';
 
 export interface PlayerState {
   name: string;
@@ -26,8 +29,19 @@ export interface DiceRoll {
 
 export interface WizardState {
   open: boolean;
+  /** -1 = activation briefing (kind-specific), 0..4 = Order Expenditure Sequence steps */
   step: number;
   aroDeclared: boolean;
+  kind: ActivationKind;
+  /** Order type used by a single-Trooper activation */
+  orderType: OrderType;
+  /** what this activation charged, so cancelling can refund exactly that */
+  orderSpent: boolean;
+  tokenSpent: boolean;
+  /** optional note: Spearhead, Fireteam Leader, Trooper… */
+  note: string;
+  /** log entry created by this activation */
+  logId: number | null;
 }
 
 export interface GameState {
@@ -57,12 +71,22 @@ function fresh(): GameState {
     round: 1,
     activeIdx: 0,
     players: [
-      { name: 'Player 1', orders: 10, spent: 0, tokens: 1 },
-      { name: 'Player 2', orders: 10, spent: 0, tokens: 1 },
+      { name: 'Player 1', orders: 10, spent: 0, tokens: 4 },
+      { name: 'Player 2', orders: 10, spent: 0, tokens: 4 },
     ],
     phase: 'tactical',
     checks: {},
-    wizard: { open: false, step: 0, aroDeclared: false },
+    wizard: {
+      open: false,
+      step: 0,
+      aroDeclared: false,
+      kind: 'single',
+      orderType: 'regular',
+      orderSpent: false,
+      tokenSpent: false,
+      note: '',
+      logId: null,
+    },
     log: [],
     dice: [],
     nextId: 1,
@@ -143,27 +167,61 @@ export function addLog(label: string) {
   }));
 }
 
-/** Spend an Order of the Active Player and open the Order Expenditure wizard. */
-export function spendOrder() {
+const ORDER_LABEL: Record<OrderType, string> = {
+  regular: 'Regular Order',
+  irregular: 'Irregular Order',
+  tactical: 'Tactical Order',
+  lieutenant: 'Lieutenant Special Order',
+};
+
+/**
+ * Start an activation: charge its cost (Order and/or Command Token) and open
+ * the Order Expenditure wizard. Single-Trooper activations go straight to step 1;
+ * the other kinds open a briefing screen first (step -1).
+ */
+export function beginActivation(kind: ActivationKind, orderType: OrderType = 'regular') {
   setGame((s) => {
     const p = s.players[s.activeIdx];
-    if (p.spent >= p.orders) return s;
+    const isImpetuous = kind === 'impetuous';
+    const needsToken = kind === 'coordinated';
+    const total = Math.max(p.orders, p.spent);
+    if (!isImpetuous && p.spent >= total) return s;
+    if (needsToken && p.tokens <= 0) return s;
     const players = [...s.players] as [PlayerState, PlayerState];
-    players[s.activeIdx] = { ...p, spent: p.spent + 1 };
+    players[s.activeIdx] = {
+      ...p,
+      spent: isImpetuous ? p.spent : p.spent + 1,
+      tokens: needsToken ? p.tokens - 1 : p.tokens,
+    };
+    const label =
+      kind === 'single'
+        ? `Order #${p.spent + 1} spent · ${ORDER_LABEL[orderType]}`
+        : kind === 'coordinated'
+          ? `Order #${p.spent + 1} spent + 1 Command Token · Coordinated Order`
+          : kind === 'fireteam'
+            ? `Order #${p.spent + 1} spent · Fireteam Order`
+            : 'Impetuous activation (free)';
     return {
       ...s,
       players,
       nextId: s.nextId + 1,
-      log: [
-        { id: s.nextId, label: `Order #${p.spent + 1} spent`, round: s.round, turn: s.activeIdx + 1 },
-        ...s.log,
-      ].slice(0, 30),
-      phase: 'orders',
-      wizard: { open: true, step: 0, aroDeclared: false },
+      log: [{ id: s.nextId, label, round: s.round, turn: s.activeIdx + 1 }, ...s.log].slice(0, 30),
+      wizard: {
+        open: true,
+        step: kind === 'single' ? 0 : -1,
+        aroDeclared: false,
+        kind,
+        orderType,
+        orderSpent: !isImpetuous,
+        tokenSpent: needsToken,
+        note: '',
+        logId: s.nextId,
+      },
     };
   });
 }
 
+/** Refund one Order from the pool counter (manual correction). */
 export function refundOrder() {
   setGame((s) => {
     const p = s.players[s.activeIdx];
@@ -174,20 +232,72 @@ export function refundOrder() {
   });
 }
 
+/**
+ * Operational Use of a Command Token: transform an Irregular Trooper's Order
+ * into a Regular Order and add it to its Combat Group's Order Pool (+1 Order).
+ */
+export function convertIrregularOrder() {
+  setGame((s) => {
+    const p = s.players[s.activeIdx];
+    if (p.tokens <= 0) return s;
+    const players = [...s.players] as [PlayerState, PlayerState];
+    players[s.activeIdx] = { ...p, tokens: p.tokens - 1, orders: p.orders + 1 };
+    return {
+      ...s,
+      players,
+      nextId: s.nextId + 1,
+      log: [
+        {
+          id: s.nextId,
+          label: 'Command Token spent · Irregular Order converted into a Regular Order (+1 Order in the pool)',
+          round: s.round,
+          turn: s.activeIdx + 1,
+        },
+        ...s.log,
+      ].slice(0, 30),
+    };
+  });
+}
+
 export function updateWizard(patch: Partial<WizardState>) {
   setGame((s) => ({ ...s, wizard: { ...s.wizard, ...patch } }));
 }
 
+/** Close the wizard keeping what it charged (the Order stays spent). */
 export function closeWizard() {
   setGame((s) => ({ ...s, wizard: { ...s.wizard, open: false } }));
 }
 
-/** Finish the current Order (apply Guts Roll etc.) and go back to the tracker. */
+/** Cancel the activation before it happens: refund its Order / Command Token and drop its log entry. */
+export function cancelActivation() {
+  setGame((s) => {
+    const p = s.players[s.activeIdx];
+    const w = s.wizard;
+    const players = [...s.players] as [PlayerState, PlayerState];
+    players[s.activeIdx] = {
+      ...p,
+      spent: w.orderSpent ? Math.max(0, p.spent - 1) : p.spent,
+      tokens: w.tokenSpent ? p.tokens + 1 : p.tokens,
+    };
+    return {
+      ...s,
+      players,
+      log: w.logId != null ? s.log.filter((l) => l.id !== w.logId) : s.log,
+      wizard: { ...fresh().wizard },
+    };
+  });
+}
+
+/** Finish the current activation: keep the charge and attach the optional note to its log entry. */
 export function finishOrder(note?: string) {
   setGame((s) => {
-    const log = s.log.slice();
-    if (note && log.length > 0) log[0] = { ...log[0], label: `${log[0].label} · ${note}` };
-    return { ...s, log, wizard: { open: false, step: 0, aroDeclared: false } };
+    const text = note?.trim();
+    const logId = s.wizard.logId;
+    const log =
+      text && logId != null
+        ? s.log.map((l) => (l.id === logId ? { ...l, label: `${l.label} · ${text}` } : l))
+        : s.log;
+    return { ...s, log, wizard: { ...fresh().wizard } };
   });
 }
 

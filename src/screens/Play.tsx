@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Data, TurnCheck } from '../lib/types';
+import type { Data, OrderType, TurnCheck } from '../lib/types';
 import { navigate } from '../lib/router';
 import {
   addRoll,
+  beginActivation,
+  cancelActivation,
   clearDice,
   closeWizard,
+  convertIrregularOrder,
   finishOrder,
   newGame,
   nextPhase,
@@ -13,11 +16,11 @@ import {
   refundOrder,
   setGame,
   setPhase,
-  spendOrder,
   startGame,
   toggleCheck,
   updateWizard,
   useGame,
+  type ActivationKind,
   type GameState,
   type PlayerState,
 } from '../lib/store';
@@ -330,20 +333,130 @@ function DiceTray() {
 }
 
 // ---------------------------------------------------------------------------
+// Activation chooser
+// ---------------------------------------------------------------------------
+
+function ActivationChooser({ data, onClose }: { data: Data; onClose: () => void }) {
+  const g = useGame();
+  const p = g.players[g.activeIdx];
+  const act = data.content.activations;
+  const total = Math.max(p.orders, p.spent);
+  const remaining = Math.max(0, total - p.spent);
+  const noOrders = remaining <= 0;
+  const kinds = act.kinds;
+
+  const pick = (kind: ActivationKind, orderType: OrderType = 'regular') => {
+    beginActivation(kind, orderType);
+    onClose();
+  };
+
+  return (
+    <div class="modal-back" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div class="sheet chooser-sheet" role="dialog" aria-modal="true" aria-label="Activate Troopers">
+        <div class="row spread" style="margin-bottom:4px">
+          <div>
+            <h2 style="margin:0">Activate Troopers</h2>
+            <div class="small muted">
+              {p.name} · {remaining} Order{remaining === 1 ? '' : 's'} left · {p.tokens} Command Token{p.tokens === 1 ? '' : 's'} left
+            </div>
+          </div>
+          <button class="ghost icon" onClick={onClose} aria-label="Close activation options">
+            ✕
+          </button>
+        </div>
+
+        {noOrders && p.tokens <= 0 && (
+          <div class="banner" style="margin-top:10px">
+            No Orders or Command Tokens left — go to the States Phase.
+          </div>
+        )}
+
+        <div class="section-label">Single Trooper · 1 Order</div>
+        <div class="opt-grid">
+          <button
+            class="opt primary"
+            disabled={noOrders}
+            onClick={() => pick('single', 'regular')}
+          >
+            <span class="opt-top">
+              <b>{act.orderTypes.regular.title}</b>
+              <span class="pill">{act.orderTypes.regular.badge}</span>
+              <PagePill page={act.orderTypes.regular.page} />
+            </span>
+            <span class="small muted">{act.orderTypes.regular.summary}</span>
+          </button>
+          {(['irregular', 'tactical', 'lieutenant'] as OrderType[]).map((ot) => (
+            <button key={ot} class="opt" disabled={noOrders} onClick={() => pick('single', ot)}>
+              <span class="opt-top">
+                <b>{act.orderTypes[ot].title}</b>
+                <span class="pill">{act.orderTypes[ot].badge}</span>
+                <PagePill page={act.orderTypes[ot].page} />
+              </span>
+              <span class="small muted">{act.orderTypes[ot].summary}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="section-label">Group Activations</div>
+        <div class="opt-grid">
+          <button
+            class="opt"
+            disabled={noOrders || p.tokens <= 0}
+            onClick={() => pick('coordinated')}
+          >
+            <span class="opt-top">
+              <b>{kinds.coordinated.label}</b>
+              <span class="pill accent">{kinds.coordinated.short}</span>
+              <PagePill page={kinds.coordinated.page} />
+            </span>
+            <span class="small muted">{kinds.coordinated.summary}</span>
+            {p.tokens <= 0 && <span class="tiny" style="color:var(--accent)">Needs a Command Token</span>}
+          </button>
+          <button class="opt" disabled={noOrders} onClick={() => pick('fireteam')}>
+            <span class="opt-top">
+              <b>{kinds.fireteam.label}</b>
+              <span class="pill blue">{kinds.fireteam.short}</span>
+              <PagePill page={kinds.fireteam.page} />
+            </span>
+            <span class="small muted">{kinds.fireteam.summary}</span>
+          </button>
+        </div>
+
+        <p class="tiny muted" style="margin:12px 0 0">
+          Impetuous Troopers activate for free in the <b>Impetuous Phase</b> (phase 2) — go there to activate one.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Order wizard
 // ---------------------------------------------------------------------------
+
+const CANCEL_LABEL: Record<ActivationKind, string> = {
+  single: 'Cancel activation (refund the Order)',
+  coordinated: 'Cancel activation (refund the Order + Command Token)',
+  fireteam: 'Cancel activation (refund the Order)',
+  impetuous: 'Cancel Impetuous activation',
+};
 
 function Wizard({ data }: { data: Data }) {
   const g = useGame();
   const steps = data.content.order.steps;
-  const step = Math.min(Math.max(g.wizard.step, 0), steps.length - 1);
+  const w = g.wizard;
+  const kind = w.kind;
+  const kindInfo = data.content.activations.kinds[kind];
+  const orderTypeInfo = kind === 'single' ? data.content.activations.orderTypes[w.orderType] : null;
+  const briefing = w.step < 0;
+  const step = Math.min(Math.max(w.step, 0), steps.length - 1);
   const s = steps[step];
   const aro = data.content.order.aro;
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     containerRef.current?.scrollTo({ top: 0 });
-  }, [step]);
+  }, [w.step]);
 
   const go = (n: number) => {
     const clamped = Math.min(steps.length - 1, Math.max(0, n));
@@ -353,8 +466,10 @@ function Wizard({ data }: { data: Data }) {
 
   const isLast = step === steps.length - 1;
   const showAro = s.owner === 'reactive';
-  const total = Math.max(g.players[g.activeIdx].orders, g.players[g.activeIdx].spent);
-  const remaining = total - g.players[g.activeIdx].spent;
+  const p = g.players[g.activeIdx];
+  const total = Math.max(p.orders, p.spent);
+  const remaining = Math.max(0, total - p.spent);
+  const kindTips = kindInfo.tips?.[String(step)] ?? [];
 
   return (
     <div class="modal-back" role="dialog" aria-modal="true" aria-label="Order Expenditure Sequence">
@@ -363,24 +478,71 @@ function Wizard({ data }: { data: Data }) {
           <div class="row spread" style="margin-bottom:4px">
             <div>
               <div class="tiny muted" style="letter-spacing:0.08em;text-transform:uppercase;font-weight:700">
-                Order Expenditure Sequence
+                {briefing ? kindInfo.label : 'Order Expenditure Sequence'}
               </div>
               <div class="small muted">
-                {g.players[g.activeIdx].name} · Round {g.round} · {remaining} Order{remaining === 1 ? '' : 's'} left
+                {p.name} · Round {g.round} · {remaining} Order{remaining === 1 ? '' : 's'} left
+                {kind === 'coordinated' && <> · {p.tokens} CT left</>}
               </div>
             </div>
-            <button class="ghost icon" onClick={closeWizard} aria-label="Close order wizard (Order stays spent)">
+            <button class="ghost icon" onClick={closeWizard} aria-label="Close wizard (cost stays spent)">
               ✕
             </button>
           </div>
-          <div class="step-dots" style="margin-top:10px">
-            {steps.map((x, i) => (
-              <span key={x.id} class={i === step ? 'on' : i < step ? 'done' : ''} />
-            ))}
-          </div>
+          {!briefing && (
+            <div class="step-dots" style="margin-top:10px">
+              {steps.map((x, i) => (
+                <span key={x.id} class={i === step ? 'on' : i < step ? 'done' : ''} />
+              ))}
+            </div>
+          )}
         </div>
 
         <div class="sheet-body" ref={containerRef}>
+        {briefing ? (
+          <div class="wizard-step" key="briefing">
+            <div class="row wrap" style="gap:8px;margin-bottom:8px">
+              <span class="pill accent">{kindInfo.label}</span>
+              <span class="pill">{kindInfo.short}</span>
+              <PagePill page={kindInfo.page} />
+            </div>
+            <h2 style="font-size:1.3rem">{kindInfo.title}</h2>
+            <p style="margin:6px 0 0">{kindInfo.summary}</p>
+            {kindInfo.cost && <div class="cost-line">{kindInfo.cost}</div>}
+            {kindInfo.noteLabel && (
+              <div class="field note-field" style="margin-top:12px">
+                <label for="act-note">{kindInfo.noteLabel}</label>
+                <input
+                  id="act-note"
+                  value={w.note}
+                  maxLength={60}
+                  placeholder={kindInfo.notePlaceholder ?? ''}
+                  onInput={(e) => updateWizard({ note: (e.target as HTMLInputElement).value })}
+                />
+              </div>
+            )}
+            {kindInfo.requirements && (
+              <>
+                <div class="kind-h">Requirements</div>
+                <ul class="plain kind-list">
+                  {kindInfo.requirements.map((t, i) => (
+                    <li key={i}>{t}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {kindInfo.effects && (
+              <>
+                <div class="kind-h">Effects</div>
+                <ul class="plain kind-list">
+                  {kindInfo.effects.map((t, i) => (
+                    <li key={i}>{t}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        ) : (
         <div class="wizard-step" key={step}>
           <div class="row wrap" style="gap:8px;margin-bottom:8px">
             <span class={`owner-tag owner-${s.owner}`} style="margin-bottom:0">
@@ -388,11 +550,24 @@ function Wizard({ data }: { data: Data }) {
             </span>
             <PagePill page={s.page} />
             <span class="pill">Step {s.code} of 5</span>
+            {kind !== 'single' && <span class="pill accent">{kindInfo.label}</span>}
           </div>
           <h2 style="font-size:1.3rem">
             {s.code}. {s.title}
           </h2>
           <p style="margin:6px 0 0">{s.text}</p>
+
+          {step === 0 && orderTypeInfo && (
+            <div class="kind-hint">
+              <b>{orderTypeInfo.title}</b> <span class="pill">{orderTypeInfo.badge}</span> <PagePill page={orderTypeInfo.page} />
+              <div class="small muted" style="margin-top:4px">{orderTypeInfo.summary}</div>
+            </div>
+          )}
+          {step === 0 && w.note.trim() && (
+            <div class="small" style="margin-top:8px">
+              <span class="muted">{kindInfo.noteLabel?.replace(' (optional)', '')}:</span> <b>{w.note.trim()}</b>
+            </div>
+          )}
 
           {s.substeps?.map((sub) => (
             <div class="substep" key={sub.code}>
@@ -422,11 +597,11 @@ function Wizard({ data }: { data: Data }) {
                 ))}
               </ul>
               <button
-                class={`big ${g.wizard.aroDeclared ? 'blue' : 'primary'}`}
+                class={`big ${w.aroDeclared ? 'blue' : 'primary'}`}
                 style="margin-top:12px"
-                onClick={() => updateWizard({ aroDeclared: !g.wizard.aroDeclared })}
+                onClick={() => updateWizard({ aroDeclared: !w.aroDeclared })}
               >
-                {g.wizard.aroDeclared ? '✓ Reactive AROs declared' : 'Reactive Player: declare AROs (tap when done)'}
+                {w.aroDeclared ? '✓ Reactive AROs declared' : 'Reactive Player: declare AROs (tap when done)'}
               </button>
             </div>
           )}
@@ -450,16 +625,24 @@ function Wizard({ data }: { data: Data }) {
               ))}
             </ul>
           )}
+
+          {kindTips.length > 0 && (
+            <ul class="tips kind-tips">
+              {kindTips.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ul>
+          )}
+
           {step === 0 && (
             <button
               class="ghost sm"
               style="margin-top:8px;width:100%;color:var(--muted)"
               onClick={() => {
-                refundOrder();
-                closeWizard();
+                cancelActivation();
               }}
             >
-              Cancel activation (refund the Order)
+              {CANCEL_LABEL[kind]}
             </button>
           )}
           {step === 1 && (
@@ -468,20 +651,34 @@ function Wizard({ data }: { data: Data }) {
             </div>
           )}
         </div>
+        )}
         </div>
 
         <div class="sheet-foot">
-          <button style="flex:1" disabled={step === 0} onClick={() => go(step - 1)}>
-            ← Back
-          </button>
-          {isLast ? (
-            <button class="primary" style="flex:2" onClick={() => finishOrder()}>
-              Finish Order ✓
-            </button>
+          {briefing ? (
+            <>
+              <button style="flex:1" onClick={() => cancelActivation()}>
+                ← Cancel
+              </button>
+              <button class="primary" style="flex:2" onClick={() => updateWizard({ step: 0 })}>
+                Begin activation →
+              </button>
+            </>
           ) : (
-            <button class="primary" style="flex:2" onClick={() => go(step + 1)}>
-              Next: {steps[step + 1].code}. {steps[step + 1].title.replace("Reactive Player's AROs (second check)", 'AROs (2nd check)')} →
-            </button>
+            <>
+              <button style="flex:1" disabled={step === 0} onClick={() => go(step - 1)}>
+                ← Back
+              </button>
+              {isLast ? (
+                <button class="primary" style="flex:2" onClick={() => finishOrder(w.note)}>
+                  Finish Order ✓
+                </button>
+              ) : (
+                <button class="primary" style="flex:2" onClick={() => go(step + 1)}>
+                  Next: {steps[step + 1].code}. {steps[step + 1].title.replace("Reactive Player's AROs (second check)", 'AROs (2nd check)')} →
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -496,6 +693,7 @@ function Wizard({ data }: { data: Data }) {
 export function Play({ data }: { data: Data }) {
   const g = useGame();
   const [settings, setSettings] = useState(false);
+  const [chooser, setChooser] = useState(false);
 
   if (!g.started) {
     return <Setup data={data} embedded />;
@@ -565,13 +763,32 @@ export function Play({ data }: { data: Data }) {
             <div class="card tight counter-card">
               <div>
                 <div style="font-weight:700">Command Tokens</div>
-                <div class="tiny muted">Executive Use happens now; Tactical Use during the Orders Phase</div>
+                <div class="tiny muted">Strategic Use: Deployment · Executive Use: now, in the Tactical Phase · Operational Use: during the Orders Phase</div>
               </div>
               <Stepper value={active.tokens} min={0} onChange={(v) => patchPlayer(g.activeIdx, { tokens: v })} label="command tokens" />
             </div>
             <ul class="tips">
               <li>Undepleted Troopers with Tactical Awareness add a Tactical Order each; an active Lieutenant adds the Lieutenant Special Order.</li>
-              <li>Tactical Use of a Command Token: spend 1 token during the Orders Phase to gain 1 additional Regular Order in a Combat Group. Use − on the pool if you spend it.</li>
+              <li>Each player has <b>4 Command Tokens per game</b>. Spend them with the − on the counter when you use one.</li>
+              <li>Executive Use (Tactical Phase): cancel an allied Trooper's Possessed State, or permanently move an allied Trooper and their Peripherals to another Combat Group (max 10 members).</li>
+            </ul>
+          </>
+        )}
+
+        {g.phase === 'impetuous' && (
+          <>
+            <div class="banner">
+              Impetuous Phase: each Trooper with the Impetuous Special Skill may be activated <b>once</b>, for free (no Order).
+              Removing the Impetuous Token counts as spending an Order, so the full Order Expenditure Sequence applies.
+            </div>
+            <button class="primary big" onClick={() => beginActivation('impetuous')}>
+              Activate an Impetuous Trooper — free (no Order)
+            </button>
+            <ul class="tips">
+              <li>Allowed combos: Move + CC Attack / BS Attack / Dodge / Idle / Move; Jump; Climb; Berserk; Airborne Deployment Skills; Skills usable in the Impetuous Phase.</li>
+              <li>Movement Label Skill: cancel Prone, move the full MOV, and do not end Prone.</li>
+              <li>Compulsory movement: enter Silhouette contact with an Enemy if possible; otherwise head to the Enemy Deployment Zone without doubling back.</li>
+              <li>Any Impetuous Token left at the end of this phase is removed.</li>
             </ul>
           </>
         )}
@@ -587,7 +804,7 @@ export function Play({ data }: { data: Data }) {
                 </div>
               </div>
               <div class="counter">
-                <button onClick={spendOrder} disabled={remaining <= 0} aria-label="Spend one Order">
+                <button onClick={() => setChooser(true)} disabled={remaining <= 0} aria-label="Spend one Order">
                   −
                 </button>
                 <div class="val" style={{ color: remaining === 0 ? 'var(--muted)' : 'var(--accent)' }}>
@@ -598,9 +815,14 @@ export function Play({ data }: { data: Data }) {
                 </button>
               </div>
             </div>
-            <button class="primary big" disabled={remaining <= 0} onClick={spendOrder}>
-              {remaining > 0 ? `Spend Order — activate a Trooper (${remaining} left)` : 'No Orders left — go to the States Phase'}
+            <button class="primary big" disabled={remaining <= 0} onClick={() => setChooser(true)}>
+              {remaining > 0 ? `Activate Troopers… (${remaining} Order${remaining === 1 ? '' : 's'} left)` : 'No Orders left — go to the States Phase'}
             </button>
+            {remaining > 0 && (
+              <div class="tiny muted center" style="margin-top:6px">
+                Single Trooper (Regular · Irregular · Tactical · Lieutenant), Coordinated Order (1 Order + 1 Command Token) or Fireteam Order
+              </div>
+            )}
             {remaining === 0 && (
               <button class="big blue" style="margin-top:8px" onClick={nextPhase}>
                 Go to States Phase →
@@ -608,28 +830,38 @@ export function Play({ data }: { data: Data }) {
             )}
             <div class="card tight counter-card" style="margin-top:10px">
               <div>
-                <div style="font-weight:700">Command Tokens</div>
+                <div style="font-weight:700">Command Tokens · Operational Use</div>
                 <div class="tiny muted">
-                  Tactical Use: 1 token → 1 extra Regular Order (lower the pool with − if you spend one)
+                  In the Active Turn: declare a Coordinated Order; auto pass/fail a Guts Roll; transform an Irregular Order into a
+                  Regular Order; ignore Retreat!; reroll a failed Doctor/Engineer WIP; create a Fireteam.
                 </div>
               </div>
               <Stepper value={active.tokens} min={0} onChange={(v) => patchPlayer(g.activeIdx, { tokens: v })} label="command tokens" />
             </div>
-            {g.log.length > 0 && (
-              <>
-                <div class="section-label">This game</div>
-                <div class="card tight" style="max-height:170px;overflow:auto">
-                  {g.log.map((l) => (
-                    <div class="log-item" key={l.id}>
-                      <span class="when">
-                        R{l.round}·T{l.turn}
-                      </span>
-                      <span>{l.label}</span>
-                    </div>
-                  ))}
+            <button
+              class="sm"
+              style="margin-top:8px;width:100%"
+              disabled={active.tokens <= 0}
+              onClick={() => convertIrregularOrder()}
+            >
+              1 Command Token: convert an Irregular Order → +1 Order in the pool
+            </button>
+          </>
+        )}
+
+        {(g.phase === 'orders' || g.phase === 'impetuous') && g.log.length > 0 && (
+          <>
+            <div class="section-label">This game</div>
+            <div class="card tight" style="max-height:170px;overflow:auto">
+              {g.log.map((l) => (
+                <div class="log-item" key={l.id}>
+                  <span class="when">
+                    R{l.round}·T{l.turn}
+                  </span>
+                  <span>{l.label}</span>
                 </div>
-              </>
-            )}
+              ))}
+            </div>
           </>
         )}
 
@@ -679,6 +911,7 @@ export function Play({ data }: { data: Data }) {
       </div>
 
       {settings && <SettingsSheet onClose={() => setSettings(false)} />}
+      {chooser && <ActivationChooser data={data} onClose={() => setChooser(false)} />}
       {g.wizard.open && <Wizard data={data} />}
     </div>
   );
