@@ -40,6 +40,8 @@ export interface WizardState {
   /** Optional declared action names recorded from the Skills charts */
   firstSkill: string;
   secondSkill: string;
+  /** Optional ARO action picked on the current ARO check step */
+  aroAction: string;
   /** what this activation charged, so cancelling can refund exactly that */
   orderSpent: boolean;
   tokenSpent: boolean;
@@ -90,6 +92,7 @@ function fresh(): GameState {
       structure: null,
       firstSkill: '',
       secondSkill: '',
+      aroAction: '',
       orderSpent: false,
       tokenSpent: false,
       note: '',
@@ -223,6 +226,7 @@ export function beginActivation(kind: ActivationKind, orderType: OrderType = 're
         structure: null,
         firstSkill: '',
         secondSkill: '',
+        aroAction: '',
         orderSpent: !isImpetuous,
         tokenSpent: needsToken,
         note: '',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Data, OrderStructureId, OrderType, TurnCheck } from '../lib/types';
 import { navigate } from '../lib/router';
 import { ORDER_STRUCTURES, orderStructure } from '../lib/orderStructures';
+import { excerptBlocks, findActionRule, ruleTarget, type ActionRule } from '../lib/actionRules';
 import {
   addRoll,
   beginActivation,
@@ -25,7 +26,7 @@ import {
   type GameState,
   type PlayerState,
 } from '../lib/store';
-import { PagePill } from '../components/RuleText';
+import { PagePill, TextBlock } from '../components/RuleText';
 
 // ---------------------------------------------------------------------------
 // Pre-game setup
@@ -452,13 +453,44 @@ const STEP_SHORT: Record<string, string> = {
   resolution: 'Resolve',
 };
 
-function SkillPicker({
+function openRuleFor(data: Data, name: string, page: number) {
+  navigate(ruleTarget(findActionRule(data, name, page), page));
+}
+
+function RuleExcerpt({ rule }: { rule: ActionRule }) {
+  const blocks = excerptBlocks(rule.section, rule.startBlock);
+  return (
+    <div class="rule-excerpt">
+      <div class="tiny muted" style="margin-bottom:4px">
+        <b>{rule.section.title}</b> · p. {rule.section.page}
+      </div>
+      {blocks.map((b, i) =>
+        b.k === 'sub' ? (
+          <div class="rule-excerpt-h" key={i}>
+            {b.text}
+          </div>
+        ) : (
+          <div class={`rule-excerpt-b ${b.k === 'callout' ? 'callout' : ''}`} key={i}>
+            {b.k === 'callout' && <b>{b.label}: </b>}
+            <TextBlock text={b.text} />
+          </div>
+        ),
+      )}
+      <div class="tiny muted" style="margin-top:5px">
+        Short excerpt — open the full rule for every detail and exception.
+      </div>
+    </div>
+  );
+}
+
+function ActionPicker({
   heading,
   note,
   groups,
   groupName,
   selected,
   onPick,
+  data,
 }: {
   heading: string;
   note: string;
@@ -466,9 +498,17 @@ function SkillPicker({
   groupName: string;
   selected: string;
   onPick: (name: string) => void;
+  data: Data;
 }) {
+  const [expandedFor, setExpandedFor] = useState<string | null>(null);
+  useEffect(() => {
+    setExpandedFor(null);
+  }, [selected]);
   const group = groups.find((g) => g.name === groupName);
   if (!group) return null;
+  const selectedItem = selected ? group.items.find(([name]) => name === selected) : null;
+  const rule = selectedItem ? findActionRule(data, selectedItem[0], selectedItem[2]) : null;
+  const expanded = !!selected && expandedFor === selected;
   return (
     <div class="skill-pick">
       <div class="skill-pick-head">
@@ -479,27 +519,69 @@ function SkillPicker({
       </div>
       <div class="skill-grid">
         {group.items.map(([name, category, page]) => (
-          <button
-            key={name}
-            type="button"
-            class={`skill-opt ${selected === name ? 'on' : ''}`}
-            aria-pressed={selected === name}
-            onClick={() => onPick(selected === name ? '' : name)}
-          >
-            <span class="skill-opt-name">{name}</span>
-            <span class="skill-opt-meta">
-              {category} · p. {page}
-            </span>
-          </button>
+          <div key={name} class={`action-opt ${selected === name ? 'on' : ''}`}>
+            <button
+              type="button"
+              class="action-opt-main"
+              aria-pressed={selected === name}
+              onClick={() => onPick(selected === name ? '' : name)}
+            >
+              <span class="action-opt-name">{name}</span>
+              <span class="action-opt-meta">
+                {category} · p. {page}
+              </span>
+            </button>
+            <button
+              type="button"
+              class="action-opt-rule"
+              title={`Open the rule for ${name}`}
+              aria-label={`Open the rule for ${name}`}
+              onClick={() => openRuleFor(data, name, page)}
+            >
+              Rule <span aria-hidden="true">→</span>
+            </button>
+          </div>
         ))}
       </div>
       <div class="tiny muted" style="margin-top:6px">{group.note}</div>
-      {selected && (
-        <div class="skill-chosen">
-          <span class="tiny muted">Declared:</span> <b>{selected}</b>
-          <button type="button" class="ghost sm" onClick={() => onPick('')}>
-            Clear
-          </button>
+      {selectedItem && (
+        <div class="action-detail">
+          <div class="action-detail-head">
+            <span>
+              <span class="tiny muted">Declared: </span>
+              <b>{selectedItem[0]}</b>{' '}
+              <span class="tiny muted">
+                {selectedItem[1]} · p. {selectedItem[2]}
+              </span>
+            </span>
+            <button type="button" class="ghost sm" onClick={() => onPick('')}>
+              Clear
+            </button>
+          </div>
+          {expanded && (
+            <div class="action-detail-body">
+              {rule ? (
+                <RuleExcerpt rule={rule} />
+              ) : (
+                <div class="small muted">
+                  No matching rule section was found in the searchable text — open page {selectedItem[2]} instead.
+                </div>
+              )}
+            </div>
+          )}
+          <div class="action-detail-actions">
+            <button
+              type="button"
+              class="sm blue"
+              aria-expanded={expanded}
+              onClick={() => setExpandedFor(expanded ? null : selected)}
+            >
+              {expanded ? 'Hide excerpt' : 'Read more'}
+            </button>
+            <button type="button" class="sm" onClick={() => navigate(ruleTarget(rule, selectedItem[2]))}>
+              Open rule →
+            </button>
+          </div>
         </div>
       )}
     </div>
@@ -537,7 +619,7 @@ function Wizard({ data }: { data: Data }) {
     const target = steps[n];
     if (!target) return;
     const enteringAroCheck = (target.id === 'aro1' || target.id === 'aro2') && n !== step;
-    updateWizard({ step: n, ...(enteringAroCheck ? { aroDeclared: false } : {}) });
+    updateWizard({ step: n, ...(enteringAroCheck ? { aroDeclared: false, aroAction: '' } : {}) });
   };
 
   const goStep = (id: string) => {
@@ -546,11 +628,25 @@ function Wizard({ data }: { data: Data }) {
   };
 
   const chooseStructure = (id: OrderStructureId) => {
-    updateWizard({ structure: id, step: 0, aroDeclared: false, firstSkill: '', secondSkill: '' });
+    updateWizard({
+      structure: id,
+      step: 0,
+      aroDeclared: false,
+      firstSkill: '',
+      secondSkill: '',
+      aroAction: '',
+    });
   };
 
   const changeStructure = () => {
-    updateWizard({ structure: null, step: 0, aroDeclared: false, firstSkill: '', secondSkill: '' });
+    updateWizard({
+      structure: null,
+      step: 0,
+      aroDeclared: false,
+      firstSkill: '',
+      secondSkill: '',
+      aroAction: '',
+    });
   };
 
   const isLast = seqPos >= 0 && seqPos === seqSteps.length - 1;
@@ -766,28 +862,45 @@ function Wizard({ data }: { data: Data }) {
           ))}
 
           {structure && s.id === 'activation' && (
-            <SkillPicker
+            <ActionPicker
+              key="first-skill"
               heading="First Skill — choose one"
               note={
                 structure.secondGroup
-                  ? `The first Skill of ${structure.title} must be a ${structure.firstGroup.replace(/s$/, '')}. Declare it with step 1.2 (optional tracker).`
-                  : 'A Long Skill activates the Trooper and uses the whole Order. Declare it with step 1.2 (optional tracker).'
+                  ? `The first Skill of ${structure.title} must be a ${structure.firstGroup.replace(/s$/, '')}. Pick one for the optional tracker, then read more or open its rule.`
+                  : 'A Long Skill activates the Trooper and uses the whole Order. Pick one for the optional tracker, then read more or open its rule.'
               }
               groups={data.content.skills.groups}
               groupName={structure.firstGroup}
               selected={w.firstSkill}
               onPick={(name) => updateWizard({ firstSkill: name })}
+              data={data}
             />
           )}
 
           {structure && structure.secondGroup && s.id === 'second' && (
-            <SkillPicker
+            <ActionPicker
+              key="second-skill"
               heading="Second Skill — choose one"
               note={`${structure.title}: after the first Skill, declare one ${structure.secondGroup.replace(/s$/, '')}. Both Skills are simultaneous.`}
               groups={data.content.skills.groups}
               groupName={structure.secondGroup}
               selected={w.secondSkill}
               onPick={(name) => updateWizard({ secondSkill: name })}
+              data={data}
+            />
+          )}
+
+          {showAro && (
+            <ActionPicker
+              key="aro-action"
+              heading="ARO — choose one"
+              note="Each eligible reactive Trooper declares one ARO. Pick an option for the optional tracker, then read more or open its rule."
+              groups={data.content.skills.groups}
+              groupName="AROs (Automatic Reaction Orders)"
+              selected={w.aroAction}
+              onPick={(name) => updateWizard({ aroAction: name })}
+              data={data}
             />
           )}
 
