@@ -142,16 +142,12 @@ button.icon {
   white-space: nowrap;
 }
 
-.brand .dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, var(--accent), #ff7a59);
-  display: grid;
-  place-items: center;
-  color: var(--accent-ink);
-  font-size: 13px;
-  font-weight: 900;
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: block;
+  border-radius: 50%;
 }
 
 .brand small {
@@ -207,11 +203,9 @@ main {
     min-width: 0;
     font-size: 0.95rem;
   }
-  .brand .dot {
-    width: 20px;
-    height: 20px;
-    font-size: 11px;
-    flex: 0 0 auto;
+  .brand-logo {
+    width: 26px;
+    height: 26px;
   }
   .brand-name {
     overflow: hidden;

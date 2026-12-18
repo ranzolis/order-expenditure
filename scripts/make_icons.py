@@ -1,48 +1,73 @@
-"""Generate the PWA icons (public/icons/*.png) with Pillow. Run once."""
+"""Generate the PWA icons and in-app logo (public/icons/*.png) from the Tactical Order token.
+
+Source: scripts/assets/tactical-order-token.jpg — the Tactical Order token from the
+Infinity N5 core rulebook (p. 11), used as the app logo for "Tactical Awareness".
+Run once (or after replacing the source image).
+"""
+
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent.parent / "public" / "icons"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "public" / "icons"
+SOURCE = ROOT / "scripts" / "assets" / "tactical-order-token.jpg"
 OUT.mkdir(parents=True, exist_ok=True)
 
-FONT_CANDIDATES = [
-    r"C:\Windows\Fonts\segoeuib.ttf",
-    r"C:\Windows\Fonts\arialbd.ttf",
-    r"C:\Windows\Fonts\bahnschrift.ttf",
-]
+BG = (15, 18, 22, 255)  # #0f1216, matches theme_color / header
 
 
-def font(size):
-    for f in FONT_CANDIDATES:
-        if Path(f).exists():
-            return ImageFont.truetype(f, size)
-    return ImageFont.load_default()
+def token(size: int) -> Image.Image:
+    """Load the token, mask its white corners to a clean antialiased circle."""
+    src = Image.open(SOURCE).convert("RGBA")
+    w, h = src.size
+    ss = 4
+    mask = Image.new("L", (w * ss, h * ss), 0)
+    d = ImageDraw.Draw(mask)
+    pad = int(w * ss * 0.012)
+    d.ellipse([pad, pad, w * ss - pad, h * ss - pad], fill=255)
+    mask = mask.resize((w, h), Image.LANCZOS)
+    src.putalpha(mask)
+    return src.resize((size, size), Image.LANCZOS)
 
 
-def make(size: int, name: str, pad_ratio: float = 0.0):
-    S = size * 4  # supersample
+def save_png(img: Image.Image, name: str, opaque: bool = False) -> None:
+    """Save compactly: RGB for opaque icons, 256-colour palette for transparent ones."""
+    if opaque:
+        out = img.convert("RGB")
+    else:
+        out = img.convert("RGBA").quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    path = OUT / name
+    out.save(path, "PNG", optimize=True)
+    print("wrote", path, img.width, path.stat().st_size, "bytes")
+
+
+def icon(size: int, name: str, *, token_ratio: float, rounded: bool, opaque: bool) -> None:
+    S = size * 4  # supersample for smooth edges
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    pad = int(S * pad_ratio)
-    # background rounded square
-    d.rounded_rectangle([pad, pad, S - pad, S - pad], radius=int(S * 0.2), fill=(15, 18, 22, 255))
-    # amber chip
-    m = int(S * (0.16 + pad_ratio * 0.9))
-    d.rounded_rectangle([m, m, S - m, S - m], radius=int(S * 0.12), fill=(255, 180, 84, 255))
-    # "OE" text
-    f = font(int(S * (0.34 - pad_ratio * 0.6)))
-    text = "OE"
-    box = d.textbbox((0, 0), text, font=f)
-    tw, th = box[2] - box[0], box[3] - box[1]
-    d.text(((S - tw) / 2 - box[0], (S - th) / 2 - box[1] - int(S * 0.01)), text, font=f, fill=(26, 18, 6, 255))
+    if rounded:
+        d.rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * 0.22), fill=BG)
+    else:
+        d.rectangle([0, 0, S, S], fill=BG)
+    t = S * token_ratio
+    tk = token(int(t))
+    off = int((S - t) / 2)
+    img.alpha_composite(tk, (off, off))
     out = img.resize((size, size), Image.LANCZOS)
-    out.save(OUT / name, "PNG", optimize=True)
-    print("wrote", OUT / name, size)
+    save_png(out, name, opaque=opaque)
 
 
-make(192, "icon-192.png")
-make(512, "icon-512.png")
-make(192, "maskable-192.png", pad_ratio=0.09)
-make(512, "maskable-512.png", pad_ratio=0.09)
-make(180, "apple-touch-icon.png")
+# "any" icons: dark rounded square + token filling most of it
+icon(512, "icon-512.png", token_ratio=0.84, rounded=True, opaque=False)
+icon(192, "icon-192.png", token_ratio=0.84, rounded=True, opaque=False)
+# maskable: full-bleed square, token inside the 80% safe zone
+icon(512, "maskable-512.png", token_ratio=0.70, rounded=False, opaque=False)
+icon(192, "maskable-192.png", token_ratio=0.70, rounded=False, opaque=False)
+# iOS home screen: opaque square (iOS applies its own mask)
+icon(180, "apple-touch-icon.png", token_ratio=0.84, rounded=False, opaque=True)
+# in-app header / splash logo: just the round token on transparent
+logo = Image.new("RGBA", (128 * 4, 128 * 4), (0, 0, 0, 0))
+tk = token(128 * 4)
+logo.alpha_composite(tk)
+save_png(logo.resize((128, 128), Image.LANCZOS), "logo.png")

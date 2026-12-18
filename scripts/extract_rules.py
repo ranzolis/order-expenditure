@@ -1,6 +1,6 @@
 """
 Extract the Infinity N5 core rulebook into structured JSON for the
-Order Expenditure app.
+Tactical Awareness app.
 
 Input : eng-n5-update-5-3.pdf
 Output: public/data/rules.json

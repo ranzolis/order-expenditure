@@ -1,8 +1,8 @@
 {
-  "name": "order-expenditure",
+  "name": "tactical-awareness",
   "private": true,
   "version": "1.0.0",
-  "description": "Order Expenditure — a lightweight offline play aid for Infinity N5 core rules",
+  "description": "Tactical Awareness — a lightweight offline play aid for Infinity N5 core rules",
   "type": "module",
   "scripts": {
     "dev": "vite",

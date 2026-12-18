@@ -1,5 +1,5 @@
-/* Order Expenditure — hand-written service worker (offline-first app shell). */
-const VERSION = 'oe-v5';
+/* Tactical Awareness — hand-written service worker (offline-first app shell). */
+const VERSION = 'oe-v6';
 const SHELL = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const SHELL = [
   './data/content.json',
   './data/rules.json',
   './data/tables.json',
-  './icons/icon.svg',
+  './icons/logo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

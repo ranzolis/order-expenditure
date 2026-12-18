@@ -39,7 +39,8 @@ export function App() {
       <div class="splash">
         <div>
           <div class="brand" style="justify-content:center;font-size:1.3rem;margin-bottom:8px">
-            <span class="dot">OE</span> Order Expenditure
+            <img class="brand-logo" src="./icons/logo.png" alt="" width="34" height="34" />
+            Tactical Awareness
           </div>
           <div class="small">Loading rules…</div>
         </div>
@@ -61,9 +62,9 @@ export function App() {
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <span class="dot">OE</span>
+          <img class="brand-logo" src="./icons/logo.png" alt="" width="30" height="30" />
           <span class="brand-name">
-            Order Expenditure
+            Tactical Awareness
             <small>Infinity N5 play aid</small>
           </span>
         </div>

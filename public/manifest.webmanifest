@@ -1,6 +1,6 @@
 {
-  "name": "Order Expenditure",
-  "short_name": "Order Exp.",
+  "name": "Tactical Awareness",
+  "short_name": "Tactical",
   "description": "Offline play aid for Infinity N5 core rules: turn tracker, Order Expenditure wizard and searchable rules reference.",
   "start_url": "./#/play",
   "scope": "./",
