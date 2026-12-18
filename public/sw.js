@@ -1,5 +1,5 @@
 /* Tactical Awareness — hand-written service worker (offline-first app shell). */
-const VERSION = 'oe-v8';
+const VERSION = 'oe-v9';
 const SHELL = [
   './',
   './index.html',

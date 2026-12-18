@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Data, OrderType, TurnCheck } from '../lib/types';
+import type { Data, OrderStructureId, OrderType, TurnCheck } from '../lib/types';
 import { navigate } from '../lib/router';
+import { ORDER_STRUCTURES, orderStructure } from '../lib/orderStructures';
 import {
   addRoll,
   beginActivation,
@@ -443,6 +444,68 @@ const CANCEL_LABEL: Record<ActivationKind, string> = {
   impetuous: 'Cancel Impetuous activation',
 };
 
+const STEP_SHORT: Record<string, string> = {
+  activation: 'Activate',
+  aro1: 'AROs',
+  second: '2nd Skill',
+  aro2: '2nd AROs',
+  resolution: 'Resolve',
+};
+
+function SkillPicker({
+  heading,
+  note,
+  groups,
+  groupName,
+  selected,
+  onPick,
+}: {
+  heading: string;
+  note: string;
+  groups: Data['content']['skills']['groups'];
+  groupName: string;
+  selected: string;
+  onPick: (name: string) => void;
+}) {
+  const group = groups.find((g) => g.name === groupName);
+  if (!group) return null;
+  return (
+    <div class="skill-pick">
+      <div class="skill-pick-head">
+        <div class="skill-pick-title">
+          <b>{heading}</b> <span class="pill blue">{groupName}</span>
+        </div>
+        <div class="tiny muted" style="margin-top:2px">{note}</div>
+      </div>
+      <div class="skill-grid">
+        {group.items.map(([name, category, page]) => (
+          <button
+            key={name}
+            type="button"
+            class={`skill-opt ${selected === name ? 'on' : ''}`}
+            aria-pressed={selected === name}
+            onClick={() => onPick(selected === name ? '' : name)}
+          >
+            <span class="skill-opt-name">{name}</span>
+            <span class="skill-opt-meta">
+              {category} · p. {page}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div class="tiny muted" style="margin-top:6px">{group.note}</div>
+      {selected && (
+        <div class="skill-chosen">
+          <span class="tiny muted">Declared:</span> <b>{selected}</b>
+          <button type="button" class="ghost sm" onClick={() => onPick('')}>
+            Clear
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Wizard({ data }: { data: Data }) {
   const g = useGame();
   const steps = data.content.order.steps;
@@ -451,27 +514,51 @@ function Wizard({ data }: { data: Data }) {
   const kindInfo = data.content.activations.kinds[kind];
   const orderTypeInfo = kind === 'single' ? data.content.activations.orderTypes[w.orderType] : null;
   const briefing = w.step < 0;
-  const step = Math.min(Math.max(w.step, 0), steps.length - 1);
+  const structure = orderStructure(w.structure);
+  const pickingStructure = !briefing && !structure;
+  const seqSteps = structure ? steps.filter((x) => structure.steps.includes(x.id)) : [];
+
+  let step = Math.min(Math.max(w.step, 0), steps.length - 1);
+  if (structure && !structure.steps.includes(steps[step].id)) {
+    step = steps.findIndex((x) => x.id === structure.steps[0]);
+  }
   const s = steps[step];
+  const seqPos = seqSteps.findIndex((x) => x.id === s.id);
+  const prevStep = seqPos > 0 ? seqSteps[seqPos - 1] : null;
+  const nextStep = seqPos >= 0 && seqPos < seqSteps.length - 1 ? seqSteps[seqPos + 1] : null;
   const aro = data.content.order.aro;
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     containerRef.current?.scrollTo({ top: 0 });
-  }, [w.step]);
+  }, [w.step, w.structure, w.open]);
 
   const go = (n: number) => {
-    const clamped = Math.min(steps.length - 1, Math.max(0, n));
-    const enteringAroCheck = (clamped === 1 || clamped === 3) && clamped !== step;
-    updateWizard({ step: clamped, ...(enteringAroCheck ? { aroDeclared: false } : {}) });
+    const target = steps[n];
+    if (!target) return;
+    const enteringAroCheck = (target.id === 'aro1' || target.id === 'aro2') && n !== step;
+    updateWizard({ step: n, ...(enteringAroCheck ? { aroDeclared: false } : {}) });
   };
 
-  const isLast = step === steps.length - 1;
+  const goStep = (id: string) => {
+    const n = steps.findIndex((x) => x.id === id);
+    if (n >= 0) go(n);
+  };
+
+  const chooseStructure = (id: OrderStructureId) => {
+    updateWizard({ structure: id, step: 0, aroDeclared: false, firstSkill: '', secondSkill: '' });
+  };
+
+  const changeStructure = () => {
+    updateWizard({ structure: null, step: 0, aroDeclared: false, firstSkill: '', secondSkill: '' });
+  };
+
+  const isLast = seqPos >= 0 && seqPos === seqSteps.length - 1;
   const showAro = s.owner === 'reactive';
   const p = g.players[g.activeIdx];
   const total = Math.max(p.orders, p.spent);
   const remaining = Math.max(0, total - p.spent);
-  const kindTips = kindInfo.tips?.[String(step)] ?? [];
+  const kindTips = !briefing && !pickingStructure ? (kindInfo.tips?.[String(step)] ?? []) : [];
 
   return (
     <div class="modal-back" role="dialog" aria-modal="true" aria-label="Order Expenditure Sequence">
@@ -491,12 +578,44 @@ function Wizard({ data }: { data: Data }) {
               ✕
             </button>
           </div>
-          {!briefing && (
-            <div class="step-dots" style="margin-top:10px">
-              {steps.map((x, i) => (
-                <span key={x.id} class={i === step ? 'on' : i < step ? 'done' : ''} />
-              ))}
-            </div>
+          {!briefing && structure && (
+            <>
+              <div class="structure-bar">
+                <div class="structure-bar-info">
+                  <span class="tiny muted" style="text-transform:uppercase;letter-spacing:0.08em;font-weight:700">
+                    Structure
+                  </span>
+                  <b>{structure.title}</b>
+                  <span class="tiny muted">
+                    {w.firstSkill ? `1st: ${w.firstSkill}` : '1st Skill not picked'}
+                    {structure.secondGroup
+                      ? ` · ${w.secondSkill ? `2nd: ${w.secondSkill}` : '2nd Skill not picked'}`
+                      : ' · uses the whole Order'}
+                  </span>
+                </div>
+                <button type="button" class="ghost sm" onClick={changeStructure}>
+                  Change structure
+                </button>
+              </div>
+              <nav class="seq-rail" aria-label="Order Expenditure Sequence">
+                {seqSteps.map((x, i) => {
+                  const target = steps.findIndex((y) => y.id === x.id);
+                  const pos = i === seqPos ? 'on' : i < seqPos ? 'done' : '';
+                  return (
+                    <button
+                      key={x.id}
+                      type="button"
+                      aria-current={i === seqPos ? 'step' : undefined}
+                      class={`seq-step ${pos}`}
+                      onClick={() => go(target)}
+                    >
+                      <span class="seq-code">{x.code}</span>
+                      <span class="seq-name">{STEP_SHORT[x.id] ?? x.title}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </>
           )}
         </div>
 
@@ -560,8 +679,57 @@ function Wizard({ data }: { data: Data }) {
               </>
             )}
           </div>
+        ) : pickingStructure ? (
+          <div class="wizard-step" key="structure">
+            <div class="row wrap" style="gap:8px;margin-bottom:8px">
+              <span class="pill accent">Order Expenditure Sequence</span>
+              {orderTypeInfo && <span class="pill">{orderTypeInfo.title}</span>}
+              {kind !== 'single' && <span class="pill accent">{kindInfo.label}</span>}
+              <PagePill page={13} />
+            </div>
+            <h2 style="font-size:1.3rem">Choose the Order structure</h2>
+            <p style="margin:6px 0 0">
+              Spending an Order lets the activated Trooper declare Skills in one of these three structures, always in the
+              order shown. Both Skills of an Order are simultaneous.
+            </p>
+            {orderTypeInfo && (
+              <div class="kind-hint">
+                <b>{orderTypeInfo.title}</b> <span class="pill">{orderTypeInfo.badge}</span>{' '}
+                <PagePill page={orderTypeInfo.page} />
+                <div class="small muted" style="margin-top:4px">{orderTypeInfo.summary}</div>
+              </div>
+            )}
+            <div class="structure-list">
+              {ORDER_STRUCTURES.map((st) => (
+                <button key={st.id} type="button" class="structure-card" onClick={() => chooseStructure(st.id)}>
+                  <span class="structure-card-top">
+                    <b>{st.title}</b>
+                    <span class="pill blue">{st.steps.length} steps</span>
+                  </span>
+                  <span class="small muted">{st.summary}</span>
+                  <span class="structure-seq">
+                    {st.steps.map((id, i) => {
+                      const stp = steps.find((x) => x.id === id);
+                      return (
+                        <span key={id} class="structure-seq-part">
+                          {i > 0 && <span class="structure-arrow">→</span>}
+                          <span class="structure-seq-step">
+                            <span class="num">{stp?.code ?? '?'}</span> {STEP_SHORT[id] ?? stp?.title ?? id}
+                          </span>
+                        </span>
+                      );
+                    })}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div class="tiny muted" style="margin-top:10px">
+              Pick a structure to see its rule sequence and the actions you can declare at each step. You can change it
+              before finishing the Order.
+            </div>
+          </div>
         ) : (
-        <div class="wizard-step" key={step}>
+        <div class="wizard-step" key={s.id}>
           <div class="row wrap" style="gap:8px;margin-bottom:8px">
             <span class={`owner-tag owner-${s.owner}`} style="margin-bottom:0">
               {s.owner === 'active' ? '▶ Active Player' : s.owner === 'reactive' ? '◀ Reactive Player' : '◆ Both players'}
@@ -596,6 +764,32 @@ function Wizard({ data }: { data: Data }) {
               <div class="small" style="color:#cfd8e3">{sub.text}</div>
             </div>
           ))}
+
+          {structure && s.id === 'activation' && (
+            <SkillPicker
+              heading="First Skill — choose one"
+              note={
+                structure.secondGroup
+                  ? `The first Skill of ${structure.title} must be a ${structure.firstGroup.replace(/s$/, '')}. Declare it with step 1.2 (optional tracker).`
+                  : 'A Long Skill activates the Trooper and uses the whole Order. Declare it with step 1.2 (optional tracker).'
+              }
+              groups={data.content.skills.groups}
+              groupName={structure.firstGroup}
+              selected={w.firstSkill}
+              onPick={(name) => updateWizard({ firstSkill: name })}
+            />
+          )}
+
+          {structure && structure.secondGroup && s.id === 'second' && (
+            <SkillPicker
+              heading="Second Skill — choose one"
+              note={`${structure.title}: after the first Skill, declare one ${structure.secondGroup.replace(/s$/, '')}. Both Skills are simultaneous.`}
+              groups={data.content.skills.groups}
+              groupName={structure.secondGroup}
+              selected={w.secondSkill}
+              onPick={(name) => updateWizard({ secondSkill: name })}
+            />
+          )}
 
           {showAro && (
             <div class="aro-box">
@@ -665,7 +859,7 @@ function Wizard({ data }: { data: Data }) {
             </ul>
           )}
 
-          {step === 0 && (
+          {s.id === 'activation' && (
             <button
               class="ghost sm"
               style="margin-top:8px;width:100%;color:var(--muted)"
@@ -676,9 +870,16 @@ function Wizard({ data }: { data: Data }) {
               {CANCEL_LABEL[kind]}
             </button>
           )}
-          {step === 1 && (
+          {s.id === 'aro1' && (
             <div class="tiny muted center" style="margin-top:8px">
               AROs are simultaneous with the Active Trooper's Skills — resolve everything together in step 5.
+              {structure?.id === 'long' && (
+                <>
+                  <br />
+                  Long Skill: no second Skill follows, so the second ARO check (step 4) is skipped — next is step 5,
+                  Resolution.
+                </>
+              )}
             </div>
           )}
         </div>
@@ -695,20 +896,24 @@ function Wizard({ data }: { data: Data }) {
                 Begin activation →
               </button>
             </>
+          ) : pickingStructure ? (
+            <button style="flex:1" onClick={() => cancelActivation()}>
+              {CANCEL_LABEL[kind]}
+            </button>
           ) : (
             <>
-              <button style="flex:1" disabled={step === 0} onClick={() => go(step - 1)}>
+              <button style="flex:1" disabled={!prevStep} onClick={() => prevStep && goStep(prevStep.id)}>
                 ← Back
               </button>
               {isLast ? (
                 <button class="primary" style="flex:2" onClick={() => finishOrder(w.note)}>
                   Finish Order ✓
                 </button>
-              ) : (
-                <button class="primary" style="flex:2" onClick={() => go(step + 1)}>
-                  Next: {steps[step + 1].code}. {steps[step + 1].title.replace("Reactive Player's AROs (second check)", 'AROs (2nd check)')} →
+              ) : nextStep ? (
+                <button class="primary" style="flex:2" onClick={() => goStep(nextStep.id)}>
+                  Next: {nextStep.code}. {nextStep.title.replace("Reactive Player's AROs (second check)", 'AROs (2nd check)')} →
                 </button>
-              )}
+              ) : null}
             </>
           )}
         </div>

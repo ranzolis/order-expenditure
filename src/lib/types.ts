@@ -132,6 +132,22 @@ export interface ActionsContent {
 
 export type OrderType = 'regular' | 'irregular' | 'tactical' | 'lieutenant';
 
+/** The three ways an activated Trooper may spend its Order (rulebook p. 13). */
+export type OrderStructureId = 'basic-basic' | 'basic-short' | 'long';
+
+export interface OrderStructure {
+  id: OrderStructureId;
+  title: string;
+  summary: string;
+  /** Group name in `content.skills.groups` for the first declaration */
+  firstGroup: string;
+  /** Group name for the second declaration, or null when only one Skill is declared */
+  secondGroup: string | null;
+  /** Ids of the `content.order.steps` used by this structure, in order */
+  steps: string[];
+  page: number;
+}
+
 export interface OrderTypeInfo {
   title: string;
   badge: string;

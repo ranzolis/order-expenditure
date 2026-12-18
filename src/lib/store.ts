@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { OrderType } from './types';
+import type { OrderStructureId, OrderType } from './types';
 
 export type ActivationKind = 'single' | 'coordinated' | 'fireteam' | 'impetuous';
 
@@ -35,6 +35,11 @@ export interface WizardState {
   kind: ActivationKind;
   /** Order type used by a single-Trooper activation */
   orderType: OrderType;
+  /** Basic Short + Basic Short / Basic Short + Short / Long Skill; null = still choosing */
+  structure: OrderStructureId | null;
+  /** Optional declared action names recorded from the Skills charts */
+  firstSkill: string;
+  secondSkill: string;
   /** what this activation charged, so cancelling can refund exactly that */
   orderSpent: boolean;
   tokenSpent: boolean;
@@ -82,6 +87,9 @@ function fresh(): GameState {
       aroDeclared: false,
       kind: 'single',
       orderType: 'regular',
+      structure: null,
+      firstSkill: '',
+      secondSkill: '',
       orderSpent: false,
       tokenSpent: false,
       note: '',
@@ -212,6 +220,9 @@ export function beginActivation(kind: ActivationKind, orderType: OrderType = 're
         aroDeclared: false,
         kind,
         orderType,
+        structure: null,
+        firstSkill: '',
+        secondSkill: '',
         orderSpent: !isImpetuous,
         tokenSpent: needsToken,
         note: '',

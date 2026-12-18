@@ -1449,3 +1449,251 @@ ul.kind-list li {
   color: #241300;
   font-size: 9px;
 }
+
+/* ---------- wizard: order structure picker & sequence rail ---------- */
+
+.structure-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button.structure-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  height: auto;
+  min-height: 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+  white-space: normal;
+  line-height: 1.35;
+  transition: background 0.12s, border-color 0.12s, transform 0.06s;
+}
+
+button.structure-card:hover {
+  border-color: rgba(92, 200, 255, 0.45);
+  background: rgba(92, 200, 255, 0.06);
+}
+
+.structure-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.structure-card-top b {
+  font-size: 0.98rem;
+}
+
+.structure-card .small {
+  font-size: 0.84rem;
+}
+
+.structure-seq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.structure-seq-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.structure-arrow {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.structure-seq-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.structure-seq-step .num {
+  color: var(--blue);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.structure-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.structure-bar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.structure-bar-info b {
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.structure-bar-info .tiny {
+  line-height: 1.25;
+}
+
+.structure-bar button {
+  flex: 0 0 auto;
+}
+
+.seq-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5px;
+  margin: 8px 0 10px;
+}
+
+.seq-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 2px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.seq-code {
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.seq-name {
+  max-width: 100%;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seq-step.on {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.seq-step.done {
+  color: var(--good);
+  border-color: rgba(88, 214, 141, 0.35);
+}
+
+.skill-pick {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(92, 200, 255, 0.04);
+  border: 1px solid rgba(92, 200, 255, 0.18);
+}
+
+.skill-pick-head {
+  margin-bottom: 8px;
+}
+
+.skill-pick-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 6px;
+}
+
+button.skill-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 44px;
+  height: auto;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+button.skill-opt:hover {
+  border-color: rgba(92, 200, 255, 0.4);
+}
+
+button.skill-opt.on {
+  background: #1c3b52;
+  border-color: rgba(92, 200, 255, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(92, 200, 255, 0.35);
+}
+
+.skill-opt-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.skill-opt-meta {
+  font-size: 0.64rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.skill-chosen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(92, 200, 255, 0.25);
+  font-size: 0.84rem;
+}
+
+.skill-chosen button {
+  margin-left: auto;
+}
