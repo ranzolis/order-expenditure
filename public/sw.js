@@ -1,5 +1,5 @@
 /* Order Expenditure — hand-written service worker (offline-first app shell). */
-const VERSION = 'oe-v4';
+const VERSION = 'oe-v5';
 const SHELL = [
   './',
   './index.html',

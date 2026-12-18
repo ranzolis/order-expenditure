@@ -104,6 +104,13 @@ export interface OrderTypeInfo {
   summary: string;
 }
 
+export interface ActivationAroInfo {
+  title: string;
+  page?: number;
+  summary: string;
+  rules: string[];
+}
+
 export interface ActivationKindInfo {
   label: string;
   short: string;
@@ -115,6 +122,8 @@ export interface ActivationKindInfo {
   notePlaceholder?: string;
   requirements?: string[];
   effects?: string[];
+  /** How AROs work for this kind of activation (shown on the briefing ARO steps). */
+  aro?: ActivationAroInfo;
   /** Kind-specific reminders keyed by wizard step index ("0".."4"). */
   tips?: Record<string, string[]>;
 }

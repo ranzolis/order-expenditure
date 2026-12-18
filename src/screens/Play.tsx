@@ -410,6 +410,7 @@ function ActivationChooser({ data, onClose }: { data: Data; onClose: () => void 
               <PagePill page={kinds.coordinated.page} />
             </span>
             <span class="small muted">{kinds.coordinated.summary}</span>
+            {kinds.coordinated.aro && <span class="tiny aro-note">{kinds.coordinated.aro.summary}</span>}
             {p.tokens <= 0 && <span class="tiny" style="color:var(--accent)">Needs a Command Token</span>}
           </button>
           <button class="opt" disabled={noOrders} onClick={() => pick('fireteam')}>
@@ -419,6 +420,7 @@ function ActivationChooser({ data, onClose }: { data: Data; onClose: () => void 
               <PagePill page={kinds.fireteam.page} />
             </span>
             <span class="small muted">{kinds.fireteam.summary}</span>
+            {kinds.fireteam.aro && <span class="tiny aro-note">{kinds.fireteam.aro.summary}</span>}
           </button>
         </div>
 
@@ -541,6 +543,22 @@ function Wizard({ data }: { data: Data }) {
                 </ul>
               </>
             )}
+            {kindInfo.aro && (
+              <>
+                <div class="kind-h">AROs</div>
+                <div class="kind-aro">
+                  <div class="small">
+                    <b>{kindInfo.aro.title}</b> {kindInfo.aro.page ? <PagePill page={kindInfo.aro.page} /> : null}
+                  </div>
+                  <div class="small muted" style="margin-top:4px">{kindInfo.aro.summary}</div>
+                  <ul class="plain kind-list">
+                    {kindInfo.aro.rules.map((t, i) => (
+                      <li key={i}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
           </div>
         ) : (
         <div class="wizard-step" key={step}>
@@ -596,6 +614,19 @@ function Wizard({ data }: { data: Data }) {
                   <li key={i}>{t}</li>
                 ))}
               </ul>
+              {kindInfo.aro && (
+                <div class="kind-aro-inline">
+                  <div class="small" style="font-weight:650;margin:10px 0 2px">
+                    {kindInfo.aro.title} {kindInfo.aro.page ? <PagePill page={kindInfo.aro.page} /> : null}
+                  </div>
+                  <div class="small" style="color:#cfd8e3">{kindInfo.aro.summary}</div>
+                  <ul style="margin-top:6px">
+                    {kindInfo.aro.rules.map((t, i) => (
+                      <li key={i}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <button
                 class={`big ${w.aroDeclared ? 'blue' : 'primary'}`}
                 style="margin-top:12px"
@@ -788,6 +819,7 @@ export function Play({ data }: { data: Data }) {
               <li>Allowed combos: Move + CC Attack / BS Attack / Dodge / Idle / Move; Jump; Climb; Berserk; Airborne Deployment Skills; Skills usable in the Impetuous Phase.</li>
               <li>Movement Label Skill: cancel Prone, move the full MOV, and do not end Prone.</li>
               <li>Compulsory movement: enter Silhouette contact with an Enemy if possible; otherwise head to the Enemy Deployment Zone without doubling back.</li>
+              <li>The activation is free, but AROs are declared exactly as for a normal Order: one ARO per eligible Trooper, targeting the Impetuous Trooper only.</li>
               <li>Any Impetuous Token left at the end of this phase is removed.</li>
             </ul>
           </>
@@ -822,6 +854,15 @@ export function Play({ data }: { data: Data }) {
               <div class="tiny muted center" style="margin-top:6px">
                 Single Trooper (Regular · Irregular · Tactical · Lieutenant), Coordinated Order (1 Order + 1 Command Token) or Fireteam Order
               </div>
+            )}
+            {remaining > 0 && (
+              <ul class="tips">
+                <li>
+                  <b>AROs in group activations:</b> a Coordinated Order or a Fireteam is still one Order. Each eligible reactive Trooper
+                  gets one ARO, picks <b>one</b> of the activated Troopers as its target (not necessarily the same one as the others), and
+                  only that target rolls Face to Face — the others make Normal Rolls.
+                </li>
+              </ul>
             )}
             {remaining === 0 && (
               <button class="big blue" style="margin-top:8px" onClick={nextPhase}>

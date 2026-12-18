@@ -1319,6 +1319,34 @@ ul.kind-list li {
   font-size: 0.88rem;
 }
 
+.kind-aro {
+  margin-top: 2px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(92, 200, 255, 0.06);
+  border: 1px solid rgba(92, 200, 255, 0.22);
+}
+
+.kind-aro ul.kind-list {
+  margin-top: 6px;
+}
+
+.kind-aro-inline {
+  margin-top: 8px;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(92, 200, 255, 0.28);
+}
+
+.kind-aro-inline ul {
+  margin: 4px 0 0;
+}
+
+.aro-note {
+  color: var(--blue);
+  opacity: 0.9;
+  line-height: 1.35;
+}
+
 .tips.kind-tips {
   margin-top: 10px;
 }

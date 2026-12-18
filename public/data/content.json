@@ -219,6 +219,21 @@
           "CC Attack: only the Spearhead performs the CC Attack, with +1 B for each allied Trooper in Silhouette contact with the target.",
           "Remove the Spearhead Token when the Coordinated Order ends."
         ],
+        "aro": {
+          "title": "AROs against a Coordinated Order",
+          "page": 130,
+          "summary": "Each reactive Trooper still gets one ARO for the whole Order, but must choose a single participant as the target.",
+          "rules": [
+            "One ARO per eligible reactive Trooper per Order, no matter how many participants or Skills. There is no limit to how many enemies may react.",
+            "Each reactive Trooper chooses only one of the participants as its target, and is not obliged to pick the same one as the other reactive Troopers.",
+            "Only the targeted participant resolves a Face to Face Roll against that ARO. The other participants still perform their Skills with Normal Rolls — e.g. a TAG shoots the Spearhead in a Face to Face BS Roll while the three coordinated Fennecs each make a Normal BS Roll.",
+            "If the chosen participant performs an Idle (unmet Requirements, no LoF…) or does not perform the declared Skill, the ARO has no opposing Roll and is resolved as a Normal Roll.",
+            "AROs always have B1 and cannot split Burst between several targets: one reactive Trooper cannot shoot several participants.",
+            "If the target of a Coordinated Order declares Dodge or Reset, that Roll is Face to Face against the attacking Rolls as appropriate.",
+            "Hacking: all participants use the same Hacking Program on the same single target, but a reactive Hacker still chooses only one participant as its target.",
+            "Marker state: an ARO against a participant in Marker state can be delayed until the second Skill is declared (e.g. to see if it reveals itself); if that Skill does not reveal it, the ARO is lost."
+          ]
+        },
         "tips": {
           "0": [
             "One Skill sequence for all participants; they may perform the same Skill differently (e.g. each fires their own weapon in a Coordinated BS Attack).",
@@ -259,6 +274,20 @@
           "A member who does not meet the Requirements or does not have the Skill performs an Idle; the others act normally.",
           "Each reactive Trooper can target only one of the Fireteam members, not necessarily the same one."
         ],
+        "aro": {
+          "title": "AROs and a Fireteam",
+          "page": 135,
+          "summary": "Each reactive Fireteam member gets its own ARO, but all of them must declare the same Skill — the Fireteam's ARO.",
+          "rules": [
+            "Reactive Turn: each Fireteam member has its own ARO, performs its own Rolls and applies its own effects (Close Combat is the exception).",
+            "All reactive members must declare the same Skill, called the Fireteam's ARO: it is the Skill declared by more than half of the reacting members; otherwise the player chooses which one it is.",
+            "A member who declares a different ARO immediately leaves the Fireteam. If the Fireteam Leader does so, the Fireteam is cancelled.",
+            "When facing several active Troopers (Coordinated Order, another Fireteam, Peripherals…), each member chooses only one of them as its target, but members may pick different targets. The ARO Skill must still be the same for all.",
+            "Fireteam Bonuses apply in the Reactive Turn. Coherency with the Leader is checked at the start and end of each ARO; a member who fails leaves the Fireteam.",
+            "CC: only the Leader performs the CC Roll (or one engaged member if the Leader is not engaged). The enemy ARO may target any Fireteam member engaged in that CC, but only one of them.",
+            "When the Fireteam itself is activated, each enemy ARO still targets only one member — but not necessarily the same one."
+          ]
+        },
         "tips": {
           "0": [
             "Check Coherency: every member must be inside the Leader's ZoC; a member who breaks Coherency leaves the Fireteam immediately.",
@@ -296,6 +325,17 @@
           "A shorter move is only allowed to reach Silhouette contact with an Enemy, or when Special Terrain hinders Movement and forces Jump or Climb.",
           "The Impetuous Token is removed when the Trooper is activated, or at the end of the Impetuous Phase if it was not activated."
         ],
+        "aro": {
+          "title": "AROs against an Impetuous activation",
+          "page": 97,
+          "summary": "The activation is free, but removing the Impetuous Token counts as spending an Order: AROs are declared exactly as for a normal Order.",
+          "rules": [
+            "One ARO per eligible reactive Trooper, declared immediately after the first Skill is declared. AROs have B1 and cannot split Burst between targets.",
+            "Only the Impetuous Trooper can be chosen as the ARO target — it is the only Trooper activated by this Order.",
+            "The Impetuous Skill-combination restrictions bind only the Impetuous Trooper, not the Reactive Player's ARO choices.",
+            "A Fireteam Leader activated during the Impetuous Phase automatically cancels their Fireteam (Fireteam Integrity, p. 134)."
+          ]
+        },
         "tips": {
           "0": [
             "Free activation: no Order is taken from any pool, but removing the Impetuous Token counts as spending an Order on the Trooper.",
@@ -329,7 +369,8 @@
     { "id": "g9", "title": "Stunned does not stop Saving Rolls", "text": "Stunned Troopers cannot declare Attacks and take −3 to every Roll except Saving Rolls. VITA Troopers need a Doctor, STR Troopers an Engineer.", "page": 170 },
     { "id": "g10", "title": "Requirements fail → Idle, Disposable still spent", "text": "If a declared Skill does not meet its Requirements at Resolution, it is cancelled and the Trooper performs an Idle; any Disposable item declared is lost.", "page": 15 },
     { "id": "g11", "title": "Unused Orders are lost", "text": "Orders not spent during the Orders Phase do not carry over to the next Turn. All Order Tokens are removed in the States Phase.", "page": 17 },
-    { "id": "g12", "title": "Retreat! at 25% Victory Points or less", "text": "If your Victory Points are 25% of the army list or less at the start of your Turn, your army enters the Retreat! situation and its Troopers enter Retreat! State.", "page": 170 }
+    { "id": "g12", "title": "Retreat! at 25% Victory Points or less", "text": "If your Victory Points are 25% of the army list or less at the start of your Turn, your army enters the Retreat! situation and its Troopers enter Retreat! State.", "page": 170 },
+    { "id": "g13", "title": "AROs against group activations", "text": "A Coordinated Order or a Fireteam is still one Order: each eligible reactive Trooper gets a single ARO, must pick one of the activated Troopers as its target, and only that target rolls Face to Face — the others make Normal Rolls. ARO Burst is 1 and cannot be split between targets.", "page": 13 }
   ],
   "states": [
     { "id": "camouflaged", "name": "Camouflaged", "kind": "Marker", "section": "s273", "page": 157, "short": "Trooper is replaced by a CAMO Marker; must be Discovered before it can be attacked. Only Discover, Dodge, Look Out! and Reset can be declared against it." },
