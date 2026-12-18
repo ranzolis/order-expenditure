@@ -193,16 +193,23 @@ export function Charts({ data, path }: { data: Data; path: string[] }) {
         <h1>Charts</h1>
         <p class="muted small">Curated quick-reference tables and step-by-step breakdowns of the actions that work differently from the rest of the game.</p>
         <div class="section-label">Action Categories</div>
-        <button class="result feature" onClick={() => navigate('#/charts/actions')}>
-          <div class="t">
-            <span>Action Categories</span>
-            <span class="pill accent">{data.content.actions.categories.length} categories</span>
+        {data.content.actions ? (
+          <button class="result feature" onClick={() => navigate('#/charts/actions')}>
+            <div class="t">
+              <span>Action Categories</span>
+              <span class="pill accent">{data.content.actions.categories.length} categories</span>
+            </div>
+            <div class="s">
+              Speculative &amp; Intuitive Attacks, Template Weapons, Close Combat, Berserk, Long Skills and group activations — how they bend the
+              normal rules and how affected Troopers react.
+            </div>
+          </button>
+        ) : (
+          <div class="card tight small muted">
+            Action Categories are not in this cached copy of the data.{' '}
+            <button class="sm ghost" onClick={() => location.reload()}>Reload to update</button>
           </div>
-          <div class="s">
-            Speculative &amp; Intuitive Attacks, Template Weapons, Close Combat, Berserk, Long Skills and group activations — how they bend the
-            normal rules and how affected Troopers react.
-          </div>
-        </button>
+        )}
         <div class="section-label">Quick Reference Charts</div>
         <div class="tiny muted" style="margin:-4px 2px 8px">From the rulebook's Quick Reference section (p. 191–195).</div>
         {CHART_KEYS.map((k) => {
@@ -233,9 +240,24 @@ export function Charts({ data, path }: { data: Data; path: string[] }) {
   }
 
   if (key === 'actions') {
+    const actions = data.content.actions;
+    if (!actions) {
+      return (
+        <div>
+          <button class="ghost sm back-btn" onClick={() => navigate('#/charts')}>← Charts</button>
+          <div class="card">
+            <p style="margin:0 0 8px">
+              Action Categories are not in this cached copy of the data. A service worker update may have just arrived — reload to fetch the new
+              reference.
+            </p>
+            <button class="sm primary" onClick={() => location.reload()}>Reload app</button>
+          </div>
+        </div>
+      );
+    }
     const catId = path[2];
     if (!catId) return <ActionsHome data={data} />;
-    const category = data.content.actions.categories.find((c) => c.id === catId);
+    const category = actions.categories.find((c) => c.id === catId);
     if (!category) {
       return (
         <div>
