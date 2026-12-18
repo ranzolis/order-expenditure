@@ -1,9 +1,9 @@
 # Tactical Awareness
 
-A tiny offline play aid for **Infinity N5** core rules: turn tracker, Order Expenditure wizard, searchable rules reference, weapons chart and curated quick-reference charts. Named after the Tactical Awareness Special Skill and using the **Tactical Order** token as its logo. (The repo and GitHub Pages URL are still `order-expenditure`.)
+A tiny offline play aid for **Infinity N5** core rules: turn tracker, Order Expenditure wizard, searchable rules reference, weapons chart and curated quick-reference charts, including **Action Categories** (how special actions work and how targets react). Named after the Tactical Awareness Special Skill and using the **Tactical Order** token as its logo. (The repo and GitHub Pages URL are still `order-expenditure`.)
 
 - **Stack:** Preact + TypeScript + Vite, hand-written CSS, hand-rolled service worker + manifest. No backend, no tracking, no external fonts.
-- **Size:** ~255 KB gzipped total including all rules text, weapons data and icons (JS 17 KB gz, CSS 4 KB gz, rules data 165 KB gz).
+- **Size:** ~315 KB gzipped total including all rules text, weapons data and icons (JS 21 KB gz, CSS 4.4 KB gz, rules data 165 KB gz).
 - **State:** stored locally in `localStorage` (`oe:v1`). Nothing leaves the device.
 - **UI:** English, dark, touch-friendly; works on phone (≤ 390 px), tablet and desktop.
 
@@ -42,7 +42,7 @@ The Vite `base` is `./`, so the build works from any sub-path. GitHub Pages serv
 | --- | --- |
 | **Play** | Pre-game setup (first player, Orders per player, Command Tokens, player names), then the 5-phase turn tracker (Tactical → Impetuous → Orders → States → End of the Turn) with checklists, per-turn Order counters, Command Tokens (4 per player per game), d20 roller and the **Activation chooser**: single Trooper (Regular / Irregular / Tactical / Lieutenant Special Order), group activations — **Coordinated Order** (1 Order + 1 Command Token, up to 4 Troopers) and **Fireteam Order** — plus free **Impetuous** activations in the Impetuous Phase. Group activations open a briefing screen (cost, Requirements, Effects, optional note such as Spearhead or Fireteam Leader), then all run the 5-step **Order Expenditure** wizard (Activation → AROs → Second Skill → second ARO check → Resolution) with kind-specific reminders. Cancelling on step 1 refunds the Order / Command Token; closing with ✕ keeps it spent. Briefings include an **AROs** section and the wizard's ARO steps repeat it: group activations are still one Order, so each eligible reactive Trooper gets one ARO and picks only one activated Trooper as its target (only that one rolls Face to Face; the others make Normal Rolls); Fireteam members each react but must declare the same Fireteam ARO; Impetuous activations get AROs exactly as a normal Order. |
 | **Rules** | Instant search across the full rulebook text, 23 Game States, 175 weapons and the common-mistakes list; browse by chapter; view any rulebook page by number (`#/ref/page/39`); weapons chart with range bands/MODs (`#/ref/weapons?w=Combi%20Rifle`). |
-| **Charts** | Skills & AROs, Ammunition, Hacking programs, Hacking devices, Retreat!, Fireteams. |
+| **Charts** | **Action Categories** (`#/charts/actions`) — step-by-step references for special actions and how targets react: Long Skills (with the full list), Speculative Attack, Intuitive Attack, Template Weapons (Direct & Impact), Close Combat (including multiple Troopers), Berserk and Group Activations (Coordinated, Fireteam, Impetuous). Plus Skills & AROs, Ammunition, Hacking programs, Hacking devices, Retreat!, Fireteams; every entry has page links to the full rulebook. |
 
 All rule citations link to the full extracted rulebook section (`#/ref/section/<id>`).
 
@@ -50,7 +50,7 @@ All rule citations link to the full extracted rulebook section (`#/ref/section/<
 
 ```
 public/
-  data/content.json     curated content (setup, turn phases, wizard steps, gotchas, states, charts)
+  data/content.json     curated content (setup, turn phases, wizard steps, gotchas, states, actions, charts)
   data/rules.json       extracted rulebook sections (generated)
   data/tables.json      extracted weapons chart (generated)
   icons/                app icons + in-app logo, generated from the Tactical Order token (scripts/make_icons.py)

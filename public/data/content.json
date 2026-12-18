@@ -407,6 +407,370 @@
       { "name": "AROs (Automatic Reaction Orders)", "note": "One ARO per eligible Trooper per enemy Order.", "items": [["BS Attack", "Common", 39], ["Carbonite", "Hacking", 59], ["CC Attack", "Common", 51], ["Controlled Jump", "Hacking", 59], ["Discover", "Common", 77], ["Dodge", "Common", 79], ["Forward Observer", "Special", 92], ["Look Out!", "Common", 81], ["Oblivion", "Hacking", 60], ["Place Deployable", "Common", 82], ["Reload", "Common", 83], ["Reset", "Common", 85], ["Spotlight", "Hacking", 60], ["Total Control", "Hacking", 61], ["Trinity", "Hacking", 61], ["Zero Pain", "Hacking", 61]] }
     ]
   },
+  "actions": {
+    "title": "Action Categories",
+    "page": 43,
+    "intro": "How special actions bend the normal Order rules — and how a Trooper on the receiving end gets to react. Tap a category for the step-by-step reference.",
+    "categories": [
+      {
+        "id": "long-skills",
+        "title": "Long Skills",
+        "tag": "Whole Order",
+        "page": 13,
+        "summary": "A Long Skill uses the entire Order and cannot be combined with any other Skill — and AROs are declared as soon as it is declared.",
+        "source": "longSkills",
+        "sections": [
+          {
+            "title": "How a Long Skill is declared",
+            "items": [
+              "A Long Skill activates the Trooper and consumes the whole Order. No Basic Short Skill or Short Skill can be added.",
+              "Declare the Long Skill with all its details (Skill, weapon, target, route, Burst allocation…) as the first and only Skill of the Order.",
+              "The Reactive Player declares AROs immediately after the Long Skill is declared: there is no second Skill to wait for.",
+              "ARO eligibility is unchanged (LoF, ZoC, Hacking Area, Template, Comms Attack…). Each eligible reactive Trooper still gets one ARO.",
+              "If the Long Skill's Requirements are not met in Resolution, the Trooper performs an Idle instead — the Order is still spent."
+            ]
+          },
+          {
+            "title": "Why they matter",
+            "items": [
+              "Most Skills are Short or Basic Short Skills that can be paired with another Skill. A Long Skill trades that flexibility for a stronger or special effect.",
+              "Several special actions in this reference are Long Skills (Speculative Attack, Intuitive Attack, Berserk, Suppressive Fire…). Others, like Template Weapons, Close Combat and group activations, keep their own rules for declaration and reaction."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "speculative-attack",
+        "title": "Speculative Attack",
+        "tag": "Long Skill · BS Attack",
+        "page": 48,
+        "summary": "Fire at a target outside LoF, or land an Impact Template off-target. The attacker takes −6 and uses Range to the impact point; affected Troopers can react without LoF.",
+        "sections": [
+          {
+            "title": "Requirements",
+            "items": [
+              "Use a BS Weapon with the Speculative Attack Trait.",
+              "It must be possible to trace a trajectory between the user and the impact point.",
+              "It is a Long Skill: it uses the whole Order and cannot be combined with any other Skill."
+            ]
+          },
+          {
+            "title": "How it is declared",
+            "items": [
+              "Designate the Main Target. It may be outside the user's LoF.",
+              "If the weapon uses a Circular Impact Template, place it to mark the impact point. The Main Target must be inside the template's Area of Effect. With an Impact Template (Circular) weapon, the template does not have to be centred on the Main Target: both the target and the impact point may be chosen without LoF.",
+              "Place the template directly on the game table or horizontally over a piece of terrain — never on a vertical surface or in the air.",
+              "Burst is always 1, whatever the weapon's B or any MODs to B.",
+              "Check which other Troopers and game elements are affected by the template: that determines who may declare AROs."
+            ]
+          },
+          {
+            "title": "How the target reacts (AROs)",
+            "items": [
+              "The Reactive Player declares AROs after the Long Skill is declared. Each eligible reactive Trooper still gets one ARO for the Order.",
+              "Every Trooper affected by the template may react — including one with no LoF to the attacker. An affected Trooper may declare Dodge even without LoF.",
+              "Other AROs (BS Attack, CC Attack, Reset, Spotlight…) still need their normal eligibility: LoF to the attacker, ZoC/Hacking Area, or another rule that allows the reaction.",
+              "An eligible Trooper who is not affected by the template reacts normally; its reaction opposes the Speculative Attack just like any other ARO.",
+              "A Trooper with neither LoF nor any other ARO source who is not affected by the template cannot declare an ARO.",
+              "An affected Trooper Dodging without LoF to the attacker rolls PH−3. With LoF to the attacker, Dodge is a normal PH Roll. Only one −3 applies even if several circumstances apply.",
+              "Each affected Trooper's reaction is its own Face to Face Roll against the attacker's single Roll; the other reactions are resolved independently."
+            ]
+          },
+          {
+            "title": "Resolution & MODs",
+            "items": [
+              "Measure Range from the user to the impact point (the Blast Focus), not to the Main Target. Apply the weapon's Range MODs for that distance.",
+              "Apply a −6 MOD to the user's BS Roll (or the corresponding Attribute for the weapon). Positive MODs from Special Skills, Equipment, etc. still apply; other negative MODs — Mimetism, Partial Cover, Visibility Zones, etc. — are ignored.",
+              "The attacker's Roll is compared separately with each affected enemy Trooper's reaction. A Trooper not making a Face to Face Roll instead makes a Normal Roll (for example a Normal PH Dodge).",
+              "An affected Trooper never gets the +3 Saving Roll bonus for Partial Cover."
+            ]
+          },
+          {
+            "title": "Remember",
+            "items": [
+              "The −6 is part of the attack, not a substitute for Range: apply both the −6 and the Range MOD, measured to the impact point.",
+              "The Main Target must still be inside the template's Area of Effect. If the template would also harm an Allied or Neutral Trooper, that shot is cancelled (the Order is still spent).",
+              "A Trooper only counts as affected if LoF can be traced from the Blast Focus without being blocked by Total Cover.",
+              "Daturazi example (p. 48): a Grenade is thrown at a Blink behind a wall. The Blink is affected by the template and Dodges with PH−3 (no LoF to the attacker). The attacker rolls at PH+3 (Range) −6 (Speculative Attack); the Blink's Mimetism and Cover are not applied."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "intuitive-attack",
+        "title": "Intuitive Attack",
+        "tag": "Long Skill · BS Attack",
+        "page": 49,
+        "summary": "Spray an area to hit something you cannot see. The attack is an unmodified WIP Roll, Burst is 1, and a hidden target can stay silent or reveal itself to react.",
+        "sections": [
+          {
+            "title": "Requirements",
+            "items": [
+              "Use a BS Weapon with the Intuitive Attack Trait.",
+              "The target (or the Main Target, if using a Template Weapon) must be outside the user's LoF because of a Zero Visibility Zone, or be in a State that prevents Attacks against it unless it is first Discovered — such as Camouflaged State.",
+              "It is a Long Skill: it uses the whole Order and cannot be combined with any other Skill."
+            ]
+          },
+          {
+            "title": "How it is declared",
+            "items": [
+              "Declare a single BS Attack against the target. Burst is always 1, regardless of the weapon's B or any MODs to B.",
+              "The attack itself requires an unmodified WIP Roll: no MODs from Partial Cover, Special Skills, Equipment or any other source apply.",
+              "If more than one enemy would be affected (for example by a Template Weapon), the shooter must choose one of them as the Main Target.",
+              "If the WIP Roll fails, the user cannot make another Intuitive Attack against that same target until their next Active Turn."
+            ]
+          },
+          {
+            "title": "How the target reacts (AROs)",
+            "items": [
+              "The Reactive Player declares AROs after the Long Skill is declared. Each eligible reactive Trooper still gets one ARO.",
+              "A target that reacts by declaring an Attack or Dodge makes a simultaneous Face to Face Roll against the user's WIP Roll, where the Skills oppose each other (for example BS Attack vs BS Attack, or BS Attack vs Dodge).",
+              "A Camouflaged Marker may choose to stay silent and not reveal itself. The shooter still makes the unmodified WIP Roll: on a success the Marker is hit by the template, must make its Saving Roll and is revealed. On a failure, nothing happens to it.",
+              "If the Marker declares an ARO instead, it reveals itself and opposes the WIP Roll with that ARO (Dodge, BS Attack, etc.).",
+              "Every other enemy affected by the template — or reacting because it has LoF/ZoC — opposes the WIP Roll with its declared reaction where the Skills oppose each other. One attacker Roll is compared with each reaction separately.",
+              "A Trooper that is neither affected nor normally eligible for an ARO cannot react."
+            ]
+          },
+          {
+            "title": "Resolution & special cases",
+            "items": [
+              "The user makes one unmodified WIP Roll. Each reacting enemy compares its own Roll against it; there is no separate BS Roll to hit.",
+              "Critical WIP: it is a Critical against the Main Target only. Against any other target affected by the attack, it counts as a successful Roll instead of a Critical.",
+              "On a failed WIP Roll there is no hit, and the same target cannot be targeted by another Intuitive Attack from this user until their next Active Turn.",
+              "Template attacks: trace LoF from the Blast Focus to each Trooper; Total Cover blocks the effect, and the usual template rules apply to who is affected.",
+              "Deployables: placing a Deployable Weapon needs an Intuitive Attack if an enemy Camouflaged Marker is inside its Trigger Area — unless a valid, non-camouflaged enemy Model is also inside the Trigger Area. If the WIP Roll fails, the Deployable is not placed and, if it has the Disposable Trait, one use is spent."
+            ]
+          },
+          {
+            "title": "Remember",
+            "items": [
+              "Unmodified WIP means no MODs at all — neither penalties nor bonuses.",
+              "The hidden Marker decides after the attack is declared: stay silent and risk the template, or reveal itself to react.",
+              "Criticals only single out the Main Target; other affected enemies just face a successful attack.",
+              "Burst is always 1, even on a high-B weapon with positive MODs."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "template-weapons",
+        "title": "Template Weapons",
+        "tag": "Direct & Impact Templates",
+        "page": 43,
+        "summary": "Templates hit everyone in an area, not just one target. Affected Troopers can react even without LoF, usually by Dodging, and each one opposes the attack separately.",
+        "sections": [
+          {
+            "title": "Who and what is affected",
+            "items": [
+              "A Template Weapon or piece of Equipment affects an Area of Effect. Every Trooper whose base or Silhouette touches the template, or is partially or fully inside it, is affected.",
+              "The Main Target is a valid target for the BS Attack and the reference for the attacker's MODs. If the Main Target is outside the template's Area of Effect, the attack automatically fails and nothing is affected.",
+              "To affect a Trooper, LoF must be traceable from the Blast Focus to it without being blocked by Total Cover. The Blast Focus is the center of the Circular Template or the narrow end of the Teardrop.",
+              "A Critical Roll with a Template Weapon is a Critical against the Main Target only. Against any secondary target affected by the template it counts as a successful Roll instead."
+            ]
+          },
+          {
+            "title": "How affected Troopers react (AROs)",
+            "items": [
+              "Any Trooper affected by a Template Weapon can declare Dodge as its second Short Skill or ARO, even if it has no LoF to the attacker.",
+              "Affected Troopers can still declare any other legal ARO (BS Attack, CC Attack, Reset…) if they meet the normal ARO conditions, such as LoF, ZoC or Hacking Area.",
+              "An enemy not affected by the template but eligible through LoF, ZoC, etc. reacts normally.",
+              "An enemy with no LoF and no other ARO source that is not affected by the template cannot react.",
+              "Dodge is a Face to Face Roll with PH against the attack when reacting to that Roll. If it is not making a Face to Face Roll (for example against a Direct Template), it makes a Normal PH Roll.",
+              "Dodge is PH−3 when the Dodger has no LoF to the attacker, when Dodging a Deployable Template, or (in ARO) when the attacker is inside the Dodger's ZoC but outside its LoF. Only one −3 applies even if several conditions are true.",
+              "If several templates are used in the same Order, a single successful Dodge Roll can evade them all — but each template still needs its own Face to Face Roll against that Dodge result.",
+              "The attacker's Roll is compared separately with each affected enemy's reaction. One enemy's Roll never affects another enemy's Face to Face Roll."
+            ]
+          },
+          {
+            "title": "Saving Rolls & allies",
+            "items": [
+              "Each affected enemy Trooper applies the attack's effect only if the attacker's Roll is successful against it (or if it makes no Roll, as with Direct Templates).",
+              "Troopers affected by a Template Weapon do not get the +3 MOD to the Saving Roll for Partial Cover.",
+              "Attacks that affect Allied or Neutral Troopers are not allowed when the template has a PS value or inflicts States. That shot is cancelled (the Order is still spent), but other shots of the same Burst that do not affect allies or neutrals can still happen.",
+              "A Disposable weapon still counts the declared use as spent even when the shot is cancelled."
+            ]
+          }
+        ],
+        "items": [
+          {
+            "name": "Direct Template Weapons",
+            "tag": "No Roll to hit",
+            "page": 45,
+            "summary": "The template is placed straight from the user's Silhouette; there is no BS Roll to hit.",
+            "sections": [
+              {
+                "title": "Placement",
+                "items": [
+                  "Direct Teardrop: the narrow end (Blast Focus) is placed in contact with the edge of the user's Silhouette, and the template cannot pass through the user's own Silhouette.",
+                  "Direct Circular: the center (Blast Focus) is placed over the center of the user's base.",
+                  "Every Trooper affected suffers the attack."
+                ]
+              },
+              {
+                "title": "Resolution & reactions",
+                "items": [
+                  "No BS Roll is made to hit. In the Resolution step, each affected Trooper makes its Saving Roll.",
+                  "Dodging a Direct Template requires a Normal PH Roll (or PH−3 in the usual no-LoF / Deployable / ZoC-outside-LoF cases).",
+                  "If an affected Trooper declares an Attack against the Direct Template user, that Attack is a Normal Roll (not Face to Face).",
+                  "For a Direct Template with B higher than 1, the template can be placed once per point of B in the Order, and B can be split among different targets.",
+                  "A single successful Normal PH (or PH−3) Dodge Roll evades every Direct Template used in the same Order.",
+                  "In ARO, any Active Trooper inside the template's Area of Effect counts as a Main Target when checking whether the template is cancelled by Allies or Neutrals."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Impact Template Weapons",
+            "tag": "Roll to hit · Main Target in LoF",
+            "page": 47,
+            "summary": "An Attack Roll is needed; the Circular Template is then centred on the Main Target.",
+            "sections": [
+              {
+                "title": "Requirements & placement",
+                "items": [
+                  "An Attack Roll is required, using BS, PH or the appropriate Attribute.",
+                  "A valid Main Target in LoF must be declared. The Circular Template's center (Blast Focus) is placed over the center of the Main Target's base.",
+                  "A Targetless weapon (for example Smoke Ammunition) does not need an enemy Trooper as Main Target: an area of the game table can be chosen instead.",
+                  "With Speculative Attack, the template does not need to be centred on the Main Target, but the Main Target must still be inside the Area of Effect."
+                ]
+              },
+              {
+                "title": "Resolution & reactions",
+                "items": [
+                  "All MODs on the attacker's Roll are determined from the Main Target. The single Roll is then compared separately with each affected enemy Trooper's reaction — the Main Target and every secondary target resolve their Face to Face Rolls independently.",
+                  "The Main Target and any secondary target affected by the template may Dodge, even without LoF to the attacker. Their Dodge is PH, or PH−3 when the usual circumstances apply.",
+                  "Each affected Trooper applies the effect only if the attacker's Roll is successful against that Trooper.",
+                  "To Dodge several Impact Templates in the same Order, the Trooper makes a separate Face to Face Roll against each template using its PH (or PH−3) Roll; the same Dodge Roll is reused against each."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "close-combat",
+        "title": "Close Combat",
+        "tag": "CC Attack · Short Skill / ARO",
+        "page": 51,
+        "summary": "Silhouette contact fighting: Engaged Troopers can only declare a short list of Skills, and each allied model in contact with the target can add +1 Burst.",
+        "sections": [
+          {
+            "title": "CC Attack",
+            "items": [
+              "Requires a Melee Weapon, Skill or Equipment that allows a CC Attack, and Silhouette contact with an enemy Model or Target.",
+              "CC Attack is a Short Skill / ARO that uses the CC Attribute.",
+              "A Trooper can only use weapons with the CC Trait when declaring a CC Attack.",
+              "If the Trooper has several targets and B higher than 1, declare how Burst is divided between them when declaring the CC Attack.",
+              "For each success in the CC Attack Roll, the target makes a Saving Roll.",
+              "Coup de Grâce: if the target is Unconscious (including a Shasvastii-Embryo Token), a CC Attack sends it straight from Unconscious to Dead without a Roll or Saving Roll. Against a Trooper with Dogged or No Wound Incapacitation, resolve the CC Attack normally instead."
+            ]
+          },
+          {
+            "title": "Close Combat with multiple Troopers",
+            "items": [
+              "This rule applies whenever 2 or more Troopers are in Silhouette contact with the target and any of them is activated.",
+              "Active Turn: choose one Trooper or Peripheral activated by the Order to perform the CC Attack. That Trooper gets +1 B for each allied Trooper or Peripheral that is in Silhouette contact with the target and is not Null or Immobilized.",
+              "Reactive Turn: when declaring CC Attack as an ARO, choose only one Trooper or Peripheral in Silhouette contact with the target. It gets +1 B for each allied Trooper or Peripheral in Silhouette contact with the target that is not Null or Immobilized and has not declared Dodge, Idle or Reset.",
+              "The bonus counts allies in contact with the target — not the number of Troopers attacking this Order."
+            ]
+          },
+          {
+            "title": "Restrictions while in Close Combat",
+            "items": [
+              "In Close Combat a Trooper can only declare: Berserk, CC Attack, Dodge, Idle, Reset, or a Skill that explicitly allows use in Close Combat or while Engaged.",
+              "A Trooper in Silhouette contact with an Allied Trooper who is Engaged may only declare CC Attack, Dodge or other CC-related Skills. For example, Doctor or Engineer on an Engaged ally is not allowed.",
+              "A Trooper in Close Combat has no LoF outside it, so it cannot declare BS Attack against anything outside the Close Combat.",
+              "At most 4 Models can be in Silhouette contact with a Model on a 25 mm base; at most 6 with a Model on a 40 mm or larger base."
+            ]
+          },
+          {
+            "title": "How the target reacts (AROs)",
+            "items": [
+              "After the Active Trooper declares its first Skill, each eligible reactive Trooper declares its ARO as usual — including Troopers that become Engaged after the declared move is placed.",
+              "In Close Combat the reactive choices are the same short list: CC Attack, Dodge, Reset, Idle, Berserk, or a Skill allowed while Engaged.",
+              "If several allies are in contact with the target, a reactive Trooper declaring CC Attack chooses only one of them to perform the attack (see multiple Troopers).",
+              "A successful Dodge Roll (Normal or Face to Face) can cancel Engaged State and IMM-A State; the Dodger may move up to 2 inches, enough to reach or leave Silhouette contact.",
+              "Dodge uses PH against the attack — or PH−3 in an ARO when the Active Trooper is inside the Dodger's ZoC but outside its LoF.",
+              "An eligible reactive Trooper that does not declare an ARO forfeits it for that Order."
+            ]
+          },
+          {
+            "title": "Remember",
+            "items": [
+              "Move + CC Attack is the classic Order: the Active Trooper declares Move, the Reactive Player declares AROs after the move is placed, then the Active Player declares CC Attack as the second Short Skill.",
+              "Only Troopers with a legal CC weapon or Skill can attack; having a rifle does not help once the fighting is in contact.",
+              "The multiple-Troopers bonus applies to one chosen attacker or one chosen ARO defender — not to every allied model in the fight."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "berserk",
+        "title": "Berserk",
+        "tag": "Long Skill · Special",
+        "page": 86,
+        "summary": "One Long Skill that combines Move + CC Attack, with both MOV values added together to reach contact. Declare the route and target before any AROs.",
+        "sections": [
+          {
+            "title": "Requirements & declaration",
+            "items": [
+              "The target must be within the user's LoF when Berserk is declared.",
+              "Berserk is a Long Skill: it uses the whole Order and cannot be combined with any other Skill.",
+              "Declare both the Move route and the CC Attack target before the Reactive Player declares any AROs.",
+              "The user does not need to be in Silhouette contact with the target when declaring Berserk — the target only has to be in LoF."
+            ]
+          },
+          {
+            "title": "Effects",
+            "items": [
+              "Berserk lets the user declare Move + CC Attack as a single Long Skill.",
+              "The Move can be as far as both values of the user's MOV Attribute added together, but only to reach Silhouette contact with the target (e.g. MOV 4-4 → up to 8 inches).",
+              "If measuring shows the user cannot reach Silhouette contact with the target, the Trooper performs an Idle: it does not move and does not make the CC Attack.",
+              "If the Berserk entry has a MOD in brackets (for example Berserk (+3)), apply that MOD to the CC Attack Roll.",
+              "Even though Berserk is a Long Skill, any (+1 SD) Special Die MOD the Trooper has still applies."
+            ]
+          },
+          {
+            "title": "How the target reacts (AROs)",
+            "items": [
+              "The Reactive Player declares AROs after Berserk is declared, when the route and the CC target are already known.",
+              "Each eligible reactive Trooper gets one ARO, exactly as against any other Order.",
+              "If the declared move reaches Silhouette contact, the target is now in contact and may declare CC Attack, Dodge, Reset, Idle, Berserk, etc. as its ARO — as allowed by the Close Combat and ARO rules.",
+              "Other eligible reactive Troopers may declare their own AROs (BS Attack, Dodge, etc.) against the Berserking Trooper.",
+              "If the Trooper cannot reach contact and performs an Idle, there is no CC Attack to oppose. Any AROs declared are resolved as Normal Rolls where applicable.",
+              "Resolve the Move, the AROs and the CC Attack together in the Resolution step; the CC Attack is a Face to Face Roll against an opposing ARO such as CC Attack or Dodge."
+            ]
+          },
+          {
+            "title": "Remember",
+            "items": [
+              "Out of contact is fine; out of LoF is not.",
+              "The doubled MOV is only for reaching the target's Silhouette — it is not a free dash anywhere.",
+              "Because the whole Order is one Long Skill, there is no second Short Skill after the CC Attack."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "group-activations",
+        "title": "Group Activations",
+        "tag": "One Order · Several Troopers",
+        "page": 129,
+        "summary": "Coordinated Orders, Fireteams and Impetuous activations activate more than one Trooper at once — which changes who an ARO may target.",
+        "source": "activations",
+        "sections": [
+          {
+            "title": "The key difference",
+            "items": [
+              "A Coordinated Order, a Fireteam Order or an Impetuous activation can activate several Troopers (or a whole Fireteam) while still counting as a single Order.",
+              "Each eligible reactive Trooper still gets one ARO for the whole Order, and must choose a single activated Trooper as its target — not necessarily the same one other reactive Troopers choose.",
+              "Only the chosen target rolls Face to Face against that ARO; the other activated Troopers make Normal Rolls. AROs always have B1 unless a rule says otherwise."
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "charts": {
     "ammo": {
       "title": "Ammunition",

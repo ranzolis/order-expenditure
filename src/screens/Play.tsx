@@ -856,13 +856,18 @@ export function Play({ data }: { data: Data }) {
               </div>
             )}
             {remaining > 0 && (
-              <ul class="tips">
-                <li>
-                  <b>AROs in group activations:</b> a Coordinated Order or a Fireteam is still one Order. Each eligible reactive Trooper
-                  gets one ARO, picks <b>one</b> of the activated Troopers as its target (not necessarily the same one as the others), and
-                  only that target rolls Face to Face — the others make Normal Rolls.
-                </li>
-              </ul>
+              <>
+                <ul class="tips">
+                  <li>
+                    <b>AROs in group activations:</b> a Coordinated Order or a Fireteam is still one Order. Each eligible reactive Trooper
+                    gets one ARO, picks <b>one</b> of the activated Troopers as its target (not necessarily the same one as the others), and
+                    only that target rolls Face to Face — the others make Normal Rolls.
+                  </li>
+                </ul>
+                <button class="sm ghost" style="width:100%;margin-bottom:2px" onClick={() => navigate('#/charts/actions')}>
+                  Action Categories: Speculative Attack, Templates, Close Combat, Berserk… →
+                </button>
+              </>
             )}
             {remaining === 0 && (
               <button class="big blue" style="margin-top:8px" onClick={nextPhase}>

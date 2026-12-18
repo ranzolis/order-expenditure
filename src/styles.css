@@ -751,6 +751,99 @@ h3 {
   overflow: hidden;
 }
 
+.result.feature {
+  background:
+    linear-gradient(135deg, rgba(255, 180, 84, 0.11), rgba(92, 200, 255, 0.06)),
+    var(--surface);
+  border-color: rgba(255, 180, 84, 0.38);
+}
+
+.result.feature .s {
+  -webkit-line-clamp: 4;
+  color: #cbd5df;
+}
+
+.result.full .s {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+/* ---------- action categories ---------- */
+
+.action-meta {
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.action-lead {
+  margin: 0 2px 12px;
+  color: #cfd8e3;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.action-card {
+  padding: 13px 14px;
+}
+
+.action-title {
+  gap: 6px 8px;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.action-title h2 {
+  margin: 0;
+}
+
+.action-sum {
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+.action-sec {
+  margin-top: 12px;
+}
+
+.action-sec:first-child {
+  margin-top: 0;
+}
+
+.action-h {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.action-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.action-list li {
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  line-height: 1.42;
+}
+
+.action-list li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .action-card {
+    padding: 12px;
+  }
+
+  .action-list li {
+    font-size: 0.88rem;
+  }
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

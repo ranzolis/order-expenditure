@@ -95,6 +95,41 @@ export interface Chart {
   rows: string[][];
 }
 
+/** One titled group of bullets inside an Action Category or action card. */
+export interface ActionSection {
+  title: string;
+  items: string[];
+}
+
+/** A variant or sub-action card (e.g. Direct vs Impact Template Weapons). */
+export interface ActionItem {
+  name: string;
+  tag?: string;
+  page?: number;
+  summary?: string;
+  sections: ActionSection[];
+}
+
+/** A category of actions that work differently from the rest of the game. */
+export interface ActionCategory {
+  id: string;
+  title: string;
+  tag: string;
+  page: number;
+  summary: string;
+  sections?: ActionSection[];
+  items?: ActionItem[];
+  /** Dynamic cards built from other content blocks instead of duplicating them. */
+  source?: 'longSkills' | 'activations';
+}
+
+export interface ActionsContent {
+  title: string;
+  page: number;
+  intro: string;
+  categories: ActionCategory[];
+}
+
 export type OrderType = 'regular' | 'irregular' | 'tactical' | 'lieutenant';
 
 export interface OrderTypeInfo {
@@ -150,6 +185,7 @@ export interface Content {
     page: number;
     groups: { name: string; note: string; items: [string, string, number][] }[];
   };
+  actions: ActionsContent;
   charts: {
     ammo: Chart;
     hacking: Chart;
